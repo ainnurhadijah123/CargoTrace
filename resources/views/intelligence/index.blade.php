@@ -428,8 +428,6 @@
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
-            <p class="font-bold text-slate-700">GoTrace Global Trade & Maritime Intelligence System</p>
-            <p>Dikembangkan sebagai pemenuhan Proyek UAS Mata Kuliah Pemrograman Web 2 (Laravel, REST API & MySQL).</p>
             <div class="flex justify-center gap-4 text-[11px] pt-2 text-indigo-600 font-medium">
                 <a href="{{ route('track.index') }}" class="hover:underline">Portal Pelacakan Kargo</a> &bull;
                 <a href="{{ route('intelligence.index') }}" class="hover:underline">Global Intelligence</a> &bull;
