@@ -10,6 +10,9 @@
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
+    <!-- GoTrace Maritime Sea Routing Engine -->
+    <script src="{{ asset('js/maritime-routing.js') }}"></script>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1268,36 +1271,64 @@
                     });
                 });
 
-                // --- 7. 3D Trade Arcs & Traveling Pulse Particles ---
+                // --- 7. 3D Maritime Sea Corridors & Traveling Cargo Ships ---
                 const arcCurves = [];
                 const pulseParticles = [];
 
                 globeRoutes.forEach((route, idx) => {
-                    const originVec = latLngToVector3(route.origin.lat, route.origin.lng, globeRadius);
-                    const destVec = latLngToVector3(route.destination.lat, route.destination.lng, globeRadius);
-                    const distance = originVec.distanceTo(destVec);
+                    if (!route.origin || !route.destination || !route.origin.lat || !route.destination.lat) return;
 
-                    // Midpoint for 3D curved arc
-                    const midVec = originVec.clone().add(destVec).multiplyScalar(0.5);
-                    const arcHeight = globeRadius + Math.max(8, Math.min(30, distance * 0.22));
-                    const ctrlVec = midVec.clone().normalize().multiplyScalar(arcHeight);
+                    // 1. Calculate genuine ocean maritime waypoints between origin & destination
+                    let rawSeaPoints = [];
+                    if (window.GoTraceMaritime && window.GoTraceMaritime.getSeaRoute) {
+                        rawSeaPoints = window.GoTraceMaritime.getSeaRoute([
+                            [route.origin.lat, route.origin.lng],
+                            [route.destination.lat, route.destination.lng]
+                        ]);
+                    }
+                    if (!rawSeaPoints || rawSeaPoints.length < 2) {
+                        rawSeaPoints = [
+                            [route.origin.lat, route.origin.lng],
+                            [route.destination.lat, route.destination.lng]
+                        ];
+                    }
 
-                    const curve = new THREE.QuadraticBezierCurve3(originVec, ctrlVec, destVec);
+                    // 2. Convert each sea coordinate to 3D sphere vector hugging the ocean water
+                    const seaVectors = [];
+                    const seaAltitude = globeRadius * 1.018; // 1.8% elevation so it glides right over water without clipping
+                    for (let i = 0; i < rawSeaPoints.length; i++) {
+                        const pt = rawSeaPoints[i];
+                        const vec = latLngToVector3(pt[0], pt[1], seaAltitude);
+                        seaVectors.push(vec);
+                    }
+
+                    // 3. Build smooth 3D nautical curve along the sea lanes
+                    let curve;
+                    if (seaVectors.length >= 3) {
+                        curve = new THREE.CatmullRomCurve3(seaVectors, false, 'catmullrom', 0.15);
+                    } else {
+                        const v1 = seaVectors[0];
+                        const v2 = seaVectors[1];
+                        const mid = v1.clone().add(v2).multiplyScalar(0.5).normalize().multiplyScalar(globeRadius * 1.05);
+                        curve = new THREE.QuadraticBezierCurve3(v1, mid, v2);
+                    }
+
                     arcCurves.push({ resi: route.resi, curve: curve, origin: route.origin, destination: route.destination });
 
-                    // Arc line color: Glowing Pure White
-                    let arcColor = 0xffffff;
-                    let pulseColor = 0xffffff;
+                    // Arc line color: Status-coded
+                    let arcColor = 0x38bdf8; // Sky blue nautical ocean line
+                    let pulseColor = 0x67e8f9;
                     if (route.status === 'EXCEPTION') {
-                        arcColor = 0xf43f5e;
+                        arcColor = 0xf43f5e; // Rose red for exception/delayed shipments
                         pulseColor = 0xff6699;
                     } else if (route.status === 'DELIVERED') {
-                        arcColor = 0x10b981;
+                        arcColor = 0x10b981; // Emerald green for delivered
                         pulseColor = 0x6ee7b7;
                     }
 
-                    // Arc Line Mesh
-                    const curvePoints = curve.getPoints(60);
+                    // 4. Draw continuous sea-corridor line
+                    const numSamplePoints = Math.max(60, seaVectors.length * 5);
+                    const curvePoints = curve.getPoints(numSamplePoints);
                     const lineGeo = new THREE.BufferGeometry().setFromPoints(curvePoints);
                     const lineMat = new THREE.LineBasicMaterial({
                         color: arcColor,
@@ -1308,7 +1339,7 @@
                     const lineMesh = new THREE.Line(lineGeo, lineMat);
                     globeGroup.add(lineMesh);
 
-                    // Traveling pulse light packet
+                    // 5. Traveling vessel / light pulse along the maritime water lane
                     const pGeo = new THREE.SphereGeometry(1.6, 12, 12);
                     const pMat = new THREE.MeshBasicMaterial({
                         color: pulseColor,
@@ -1321,8 +1352,8 @@
                     pulseParticles.push({
                         mesh: pMesh,
                         curve: curve,
-                        progress: (idx * 0.2) % 1.0,
-                        speed: 0.003 + (idx % 3) * 0.001
+                        progress: (idx * 0.25) % 1.0,
+                        speed: 0.0025 + (idx % 3) * 0.001
                     });
                 });
 
