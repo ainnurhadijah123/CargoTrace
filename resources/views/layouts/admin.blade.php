@@ -137,6 +137,12 @@
             <div class="nav-section-title pt-3 pb-1.5 px-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Public View</div>
             <div class="nav-section-divider hidden border-t border-slate-800 my-2"></div>
 
+            <a href="{{ route('intelligence.index') }}" target="_blank" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs hover:bg-slate-800 text-slate-400 hover:text-white transition relative group" title="Global Trade Intelligence">
+                <svg class="w-5 h-5 flex-shrink-0 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="nav-label truncate">Global Intelligence &nearr;</span>
+                <span class="nav-tooltip hidden fixed md:absolute left-16 md:left-full ml-2 px-2.5 py-1 bg-slate-950 text-white text-[11px] font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none">Trade Intelligence</span>
+            </a>
+
             <a href="{{ route('track.index') }}" target="_blank" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs hover:bg-slate-800 text-slate-400 hover:text-white transition relative group" title="Live Tracking Portal">
                 <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 <span class="nav-label truncate">Portal Pelacakan &nearr;</span>

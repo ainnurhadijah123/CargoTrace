@@ -32,6 +32,12 @@
                 <span class="text-xs font-semibold text-slate-300 hidden sm:inline">{{ auth()->user()->name }}</span>
             </div>
 
+            <a href="{{ route('intelligence.index') }}" target="_blank" class="text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1 py-1.5 px-3 rounded-xl hover:bg-slate-800">
+                <span class="hidden md:inline">Global Intelligence</span>
+                <span class="md:hidden">Info</span>
+                <span class="text-indigo-400">&nearr;</span>
+            </a>
+
             <a href="{{ route('track.index') }}" target="_blank" class="text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1 py-1.5 px-3 rounded-xl hover:bg-slate-800">
                 <span class="hidden md:inline">Lacak Resi Publik</span>
                 <span class="md:hidden">Publik</span>

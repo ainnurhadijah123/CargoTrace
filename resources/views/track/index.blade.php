@@ -45,7 +45,11 @@
                 </span>
             </div>
             
-            <div class="flex items-center gap-4 sm:gap-6">
+            <div class="flex items-center gap-3 sm:gap-5">
+                <a href="{{ route('intelligence.index') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1e3c4f] hover:text-[#0b1723] bg-white/70 hover:bg-white px-3 py-1.5 rounded-full border border-white/90 shadow-sm transition">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse"></span>
+                    <span>Global Intelligence</span>
+                </a>
                 <a href="#active-routes" class="hidden sm:inline-block text-xs font-bold text-slate-700 hover:text-[#0b1723] transition">
                     Trade Corridors
                 </a>

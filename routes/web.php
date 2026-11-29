@@ -12,6 +12,7 @@ use App\Http\Controllers\TrackingEventController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\ExceptionController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\IntelligenceController;
 use Illuminate\Support\Facades\Auth;
 
 // ==========================================
@@ -21,6 +22,10 @@ use Illuminate\Support\Facades\Auth;
 // Public tracking portal
 Route::get('/track', [TrackingController::class, 'index'])->name('track.index');
 Route::post('/track', [TrackingController::class, 'search'])->name('track.search');
+
+// Global Trade & Maritime Intelligence (Country Info, Exchange Rates, Maritime News)
+Route::get('/intelligence', [IntelligenceController::class, 'index'])->name('intelligence.index');
+Route::get('/api/intelligence/rates', [IntelligenceController::class, 'apiRates'])->name('api.intelligence.rates');
 
 // Root route (Redirects authenticated users to role dashboard, or guest to tracking portal)
 Route::get('/', function () {
