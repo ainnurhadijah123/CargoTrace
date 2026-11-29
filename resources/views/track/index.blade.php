@@ -855,10 +855,13 @@
                         <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
                             <div class="p-4 border-b border-slate-100 bg-[#f8fafc] flex justify-between items-center">
                                 <div>
-                                    <h3 class="text-sm font-bold text-slate-900">Geographic Routing & Waypoints</h3>
-                                    <p class="text-[11px] text-slate-500">Live coordinates plotted on OpenStreetMap.</p>
+                                    <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                        <span>Geographic Routing & Waypoints</span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-sans">⚓ Jalur Maritim Perairan</span>
+                                    </h3>
+                                    <p class="text-[11px] text-slate-500">Rute pelayaran laut & telemetri koordinat kargo maritim.</p>
                                 </div>
-                                <span class="text-[10px] font-mono bg-slate-100 text-[#1e3c4f] border border-slate-200 font-bold px-2.5 py-1 rounded-xl">Leaflet OSM</span>
+                                <span class="text-[10px] font-mono bg-slate-100 text-[#1e3c4f] border border-slate-200 font-bold px-2.5 py-1 rounded-xl">Nautical Sea Lanes</span>
                             </div>
                             <div id="map" class="w-full bg-slate-100" style="height: 480px; z-index: 1;"></div>
                         </div>
@@ -986,8 +989,9 @@
                 </div>
             </div>
 
-            <!-- Leaflet JS for Tracking Results -->
+            <!-- Leaflet JS & Maritime Routing Engine -->
             <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+            <script src="{{ asset('js/maritime-routing.js') }}"></script>
             <script>
                 document.addEventListener("DOMContentLoaded", function() {
                     var originLat = {{ $shipment->origin?->latitude ?? 1.2644 }};
@@ -999,7 +1003,7 @@
 
                     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                         maxZoom: 18,
-                        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors | GoTrace'
+                        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors | GoTrace Nautical'
                     }).addTo(map);
 
                     var waypoints = [];
@@ -1043,9 +1047,23 @@
                     L.marker([destLat, destLng], { icon: destIcon }).addTo(map)
                         .bindPopup('<b>Destination:</b> {{ $shipment->destination?->name }} ({{ $shipment->destination?->city }})');
 
-                    // Draw Route Polyline
-                    var polyline = L.polyline(waypoints, {
-                        color: '#284858',
+                    // Generate genuine ocean maritime waypoints
+                    var seaRoute = (window.GoTraceMaritime && window.GoTraceMaritime.getSeaRoute)
+                        ? window.GoTraceMaritime.getSeaRoute(waypoints)
+                        : waypoints;
+
+                    // If route crosses the Pacific (> 180 easting), also add wrapped destination marker
+                    if (seaRoute.length > 0) {
+                        var lastPt = seaRoute[seaRoute.length - 1];
+                        if (lastPt[1] > 180) {
+                            L.marker([lastPt[0], lastPt[1]], { icon: destIcon }).addTo(map)
+                                .bindPopup('<b>Destination:</b> {{ $shipment->destination?->name }} ({{ $shipment->destination?->city }})');
+                        }
+                    }
+
+                    // Draw Route Polyline along authentic ocean waterways
+                    var polyline = L.polyline(seaRoute, {
+                        color: '#0284c7', // Sky-600 vibrant ocean navigation blue
                         weight: 4,
                         opacity: 0.9,
                         dashArray: '8, 8'

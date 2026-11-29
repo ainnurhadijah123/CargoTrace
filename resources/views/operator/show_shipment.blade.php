@@ -420,8 +420,9 @@
         </div>
     </main>
 
-    <!-- Leaflet JS & Map Script -->
+    <!-- Leaflet JS & Maritime Routing Engine -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ asset('js/maritime-routing.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const originLat = parseFloat("{{ $shipment->origin->latitude ?? 0 }}");
@@ -481,13 +482,25 @@
                 points.push([destLat, destLng]);
             }
 
-            // Draw route polyline
+            // Draw route polyline along maritime sea lanes
             if (points.length >= 2) {
-                const polyline = L.polyline(points, {
+                const seaPoints = (window.GoTraceMaritime && window.GoTraceMaritime.getSeaRoute)
+                    ? window.GoTraceMaritime.getSeaRoute(points)
+                    : points;
+
+                if (seaPoints.length > 0) {
+                    const lastPt = seaPoints[seaPoints.length - 1];
+                    if (lastPt[1] > 180 && destLat && destLng) {
+                        const wrappedDestMarker = L.marker([lastPt[0], lastPt[1]]).addTo(map);
+                        wrappedDestMarker.bindPopup(`<b>🏁 Destination: {{ $shipment->destination->name }}</b><br>{{ $shipment->destination->city }}, {{ $shipment->destination->country }}`);
+                    }
+                }
+
+                const polyline = L.polyline(seaPoints, {
                     color: '#0d9488',
-                    weight: 3.5,
+                    weight: 4,
                     dashArray: '8, 8',
-                    opacity: 0.8
+                    opacity: 0.85
                 }).addTo(map);
                 map.fitBounds(polyline.getBounds(), { padding: [50, 50] });
             }

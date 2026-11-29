@@ -244,8 +244,9 @@
 
     </main>
 
-    <!-- JS Leaflet & Logika Peta Rute -->
+    <!-- JS Leaflet & Logika Peta Rute Maritim -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ asset('js/maritime-routing.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var locations = @json($locations);
@@ -334,7 +335,11 @@
                             [dest.latitude, dest.longitude]
                         ];
                         
-                        polyline = L.polyline(latlngs, {
+                        var seaLatLngs = (window.GoTraceMaritime && window.GoTraceMaritime.getSeaRoute)
+                            ? window.GoTraceMaritime.getSeaRoute(latlngs)
+                            : latlngs;
+
+                        polyline = L.polyline(seaLatLngs, {
                             color: '#0d9488',
                             weight: 3.5, 
                             dashArray: '8, 8'

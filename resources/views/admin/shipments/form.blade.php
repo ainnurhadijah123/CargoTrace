@@ -169,8 +169,9 @@
         </form>
     </div>
 
-    <!-- JS Leaflet & Logika Peta Rute -->
+    <!-- JS Leaflet & Logika Peta Rute Maritim -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ asset('js/maritime-routing.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             // Ambil data lokasi (gudang) dari database (diubah ke JSON)
@@ -267,14 +268,18 @@
                             [dest.latitude, dest.longitude]
                         ];
                         
-                        // Gambar garis putus-putus
-                        polyline = L.polyline(latlngs, {
-                            color: '#3b82f6', // Biru
+                        var seaLatLngs = (window.GoTraceMaritime && window.GoTraceMaritime.getSeaRoute)
+                            ? window.GoTraceMaritime.getSeaRoute(latlngs)
+                            : latlngs;
+
+                        // Gambar garis putus-putus rute laut
+                        polyline = L.polyline(seaLatLngs, {
+                            color: '#0284c7', // Sky-600 ocean maritime blue
                             weight: 4, 
                             dashArray: '10, 10'
                         }).addTo(map);
                         
-                        // Sesuaikan zoom peta agar kedua lokasi terlihat
+                        // Sesuaikan zoom peta agar seluruh rute laut terlihat
                         map.fitBounds(polyline.getBounds(), {padding: [50, 50]});
                     }
                 }
