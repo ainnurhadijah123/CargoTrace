@@ -75,9 +75,9 @@
                     </span>
                 </div>
                 <p class="text-xs text-slate-500 mt-2 flex flex-wrap items-center gap-2">
-                    <span>📅 Didaftarkan {{ $shipment->created_at->format('d M Y, H:i') }}</span>
+                    <span>Didaftarkan {{ $shipment->created_at->format('d M Y, H:i') }}</span>
                     <span class="text-slate-300">&bull;</span>
-                    <span>🚢 Armada Carrier: <strong class="text-slate-700 font-semibold">{{ $shipment->carrier->name ?? 'Armada Terdaftar' }}</strong></span>
+                    <span>Armada Carrier: <strong class="text-slate-700 font-semibold">{{ $shipment->carrier->name ?? 'Armada Terdaftar' }}</strong></span>
                 </p>
             </div>
 
@@ -253,14 +253,16 @@
                 @elseif($resolvedExceptions->count() > 0)
                     <div class="bg-emerald-50 rounded-2xl shadow-sm border border-emerald-200 p-4 text-xs">
                         <div class="flex items-center gap-2 font-bold text-emerald-800 mb-1">
-                            <span>✅ Kendala Sebelumnya Telah Diselesaikan</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                            <span>Kendala Sebelumnya Telah Diselesaikan</span>
                         </div>
                         <p class="text-emerald-700 text-[11px]">Semua exception pada pengiriman ini telah diselesaikan oleh tim operasional.</p>
                     </div>
                 @else
                     <div class="bg-emerald-50 rounded-2xl shadow-sm border border-emerald-200 p-4 text-xs">
                         <div class="flex items-center gap-2 font-bold text-emerald-800 mb-1">
-                            <span>✅ Kondisi Perjalanan Aman</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                            <span>Kondisi Perjalanan Aman</span>
                         </div>
                         <p class="text-emerald-700 text-[11px]">Tidak ada kendala (exception) yang dilaporkan. Kargo dalam penanganan optimal.</p>
                     </div>
@@ -292,7 +294,7 @@
                                 </div>
                                 @if($ev->location)
                                     <p class="text-[11px] font-semibold text-slate-600 mt-0.5">
-                                        📍 {{ $ev->location->name }} ({{ $ev->location->city }})
+                                        {{ $ev->location->name }} ({{ $ev->location->city }})
                                     </p>
                                 @endif
                                 <p class="text-xs text-slate-600 mt-1 {{ $isExc ? 'bg-rose-50 p-2 rounded-lg border border-rose-100 text-rose-800' : '' }}">
@@ -336,7 +338,7 @@
             // Origin Marker
             if (originLat && originLng) {
                 const originMarker = L.marker([originLat, originLng]).addTo(map);
-                originMarker.bindPopup(`<b>📍 Asal: {{ $shipment->origin->name }}</b><br>{{ $shipment->origin->city }}, {{ $shipment->origin->country }}`);
+                originMarker.bindPopup(`<b>Asal: {{ $shipment->origin->name }}</b><br>{{ $shipment->origin->city }}, {{ $shipment->origin->country }}`);
                 points.push([originLat, originLng]);
             }
 
@@ -372,7 +374,7 @@
             // Destination Marker
             if (destLat && destLng) {
                 const destMarker = L.marker([destLat, destLng]).addTo(map);
-                destMarker.bindPopup(`<b>🏁 Tujuan: {{ $shipment->destination->name }}</b><br>{{ $shipment->destination->city }}, {{ $shipment->destination->country }}`);
+                destMarker.bindPopup(`<b>Tujuan: {{ $shipment->destination->name }}</b><br>{{ $shipment->destination->city }}, {{ $shipment->destination->country }}`);
                 points.push([destLat, destLng]);
             }
 
@@ -386,7 +388,7 @@
                     const lastPt = seaPoints[seaPoints.length - 1];
                     if (lastPt[1] > 180 && destLat && destLng) {
                         const wrappedDestMarker = L.marker([lastPt[0], lastPt[1]]).addTo(map);
-                        wrappedDestMarker.bindPopup(`<b>🏁 Tujuan: {{ $shipment->destination->name }}</b><br>{{ $shipment->destination->city }}, {{ $shipment->destination->country }}`);
+                        wrappedDestMarker.bindPopup(`<b>Tujuan: {{ $shipment->destination->name }}</b><br>{{ $shipment->destination->city }}, {{ $shipment->destination->country }}`);
                     }
                 }
 

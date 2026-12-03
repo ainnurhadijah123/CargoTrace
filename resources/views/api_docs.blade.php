@@ -271,7 +271,7 @@
         function updateTokenUI() {
             const el = document.getElementById('token-status');
             if (currentToken) {
-                el.innerHTML = '<span class="text-emerald-700 font-bold">✓ Token Aktif (' + currentToken.substring(0, 10) + '...)</span>';
+                el.innerHTML = '<span class="text-emerald-700 font-bold">Token Aktif (' + currentToken.substring(0, 10) + '...)</span>';
             } else {
                 el.innerText = 'Token: Belum ada (klik Login)';
             }

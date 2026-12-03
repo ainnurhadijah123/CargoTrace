@@ -314,18 +314,18 @@
                             if (currencySelect) currencySelect.value = 'IDR';
                             if (costInput && !costInput.value) costInput.placeholder = 'Contoh: 25000000 (Rupiah)';
                             if (routeBadge) {
-                                routeBadge.textContent = '🇮🇩 Rute Domestik (IDR)';
+                                routeBadge.textContent = 'Rute Domestik (IDR)';
                                 routeBadge.className = 'text-[10px] font-mono font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 rounded-full';
                             }
-                            if (hint) hint.innerHTML = '<span class="text-emerald-700 font-bold">✓ Terdeteksi Rute Domestik:</span> Sesuai regulasi Bank Indonesia, pengiriman dalam negeri ditagihkan dalam mata uang <strong>Rupiah (IDR)</strong>.';
+                            if (hint) hint.innerHTML = '<span class="text-emerald-700 font-bold">Terdeteksi Rute Domestik:</span> Sesuai regulasi Bank Indonesia, pengiriman dalam negeri ditagihkan dalam mata uang <strong>Rupiah (IDR)</strong>.';
                         } else {
                             if (currencySelect) currencySelect.value = 'USD';
                             if (costInput && !costInput.value) costInput.placeholder = 'Contoh: 4500 (US Dollar)';
                             if (routeBadge) {
-                                routeBadge.textContent = '🌐 Rute Internasional (USD)';
+                                routeBadge.textContent = 'Rute Internasional (USD)';
                                 routeBadge.className = 'text-[10px] font-mono font-bold text-sky-800 bg-sky-100 border border-sky-300 px-2.5 py-0.5 rounded-full';
                             }
-                            if (hint) hint.innerHTML = '<span class="text-sky-700 font-bold">✓ Terdeteksi Rute Internasional:</span> Standar logistik kargo lintas benua (Incoterms) ditagihkan dalam mata uang <strong>US Dollar (USD)</strong>.';
+                            if (hint) hint.innerHTML = '<span class="text-sky-700 font-bold">Terdeteksi Rute Internasional:</span> Standar logistik kargo lintas benua (Incoterms) ditagihkan dalam mata uang <strong>US Dollar (USD)</strong>.';
                         }
                     }
 

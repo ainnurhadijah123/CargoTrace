@@ -120,8 +120,8 @@
                     <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Filter Keterlambatan</label>
                     <select name="delay_status" class="w-full text-xs px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none bg-white">
                         <option value="">Semua Jadwal</option>
-                        <option value="delayed" {{ request('delay_status') === 'delayed' ? 'selected' : '' }}>⚠️ Terlambat (Delayed)</option>
-                        <option value="on_time" {{ request('delay_status') === 'on_time' ? 'selected' : '' }}>✅ On Time</option>
+                        <option value="delayed" {{ request('delay_status') === 'delayed' ? 'selected' : '' }}>Terlambat (Delayed)</option>
+                        <option value="on_time" {{ request('delay_status') === 'on_time' ? 'selected' : '' }}>On Time</option>
                     </select>
                 </div>
                 <div class="flex items-end gap-2">
@@ -195,7 +195,7 @@
                                     @if($shipment->expected_arrival_at)
                                         <span class="font-semibold text-slate-800 block">{{ $shipment->expected_arrival_at->format('d M Y, H:i') }}</span>
                                         @if($isDelayed)
-                                            <span class="text-[10px] font-bold text-rose-600 inline-flex items-center gap-0.5">⚠️ Terlambat</span>
+                                            <span class="text-[10px] font-bold text-rose-600 inline-flex items-center gap-0.5">Terlambat</span>
                                         @else
                                             <span class="text-[10px] font-semibold text-emerald-600">On Time</span>
                                         @endif

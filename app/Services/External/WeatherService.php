@@ -76,13 +76,13 @@ class WeatherService
     protected function interpretWeatherCode(int $code): array
     {
         return match (true) {
-            $code === 0 => ['condition' => 'Clear Sky', 'icon' => '☀️'],
-            in_array($code, [1, 2, 3], true) => ['condition' => 'Partly Cloudy', 'icon' => '⛅'],
-            in_array($code, [45, 48], true) => ['condition' => 'Foggy / Hazy', 'icon' => '🌫️'],
-            in_array($code, [51, 53, 55, 61, 63, 65], true) => ['condition' => 'Rain Showers', 'icon' => '🌧️'],
-            in_array($code, [71, 73, 75], true) => ['condition' => 'Snow', 'icon' => '❄️'],
-            in_array($code, [95, 96, 99], true) => ['condition' => 'Thunderstorm', 'icon' => '⛈️'],
-            default => ['condition' => 'Moderate Breeze', 'icon' => '🌤️'],
+            $code === 0 => ['condition' => 'Clear Sky', 'icon' => 'sun'],
+            in_array($code, [1, 2, 3], true) => ['condition' => 'Partly Cloudy', 'icon' => 'cloud-sun'],
+            in_array($code, [45, 48], true) => ['condition' => 'Foggy / Hazy', 'icon' => 'fog'],
+            in_array($code, [51, 53, 55, 61, 63, 65], true) => ['condition' => 'Rain Showers', 'icon' => 'rain'],
+            in_array($code, [71, 73, 75], true) => ['condition' => 'Snow', 'icon' => 'snow'],
+            in_array($code, [95, 96, 99], true) => ['condition' => 'Thunderstorm', 'icon' => 'storm'],
+            default => ['condition' => 'Moderate Breeze', 'icon' => 'breeze'],
         };
     }
 
@@ -99,7 +99,7 @@ class WeatherService
             'windspeed' => 12.5,
             'weather_code' => 1,
             'condition' => 'Fair Weather (Normal Conditions)',
-            'icon' => '🌤️',
+            'icon' => 'breeze',
             'is_day' => 1,
             'time' => now()->toIso8601String(),
         ];

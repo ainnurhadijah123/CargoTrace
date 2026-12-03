@@ -63,8 +63,9 @@
                 <p class="text-xs md:text-sm text-slate-500 mt-1">Pantau perjalanan kargo internasional dan domestik Anda secara transparan.</p>
             </div>
             @if(isset($unreadCount) && $unreadCount > 0)
-                <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 border border-rose-200 self-start sm:self-auto">
-                    🔔 {{ $unreadCount }} Pemberitahuan Baru
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 border border-rose-200 self-start sm:self-auto inline-flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                    {{ $unreadCount }} Pemberitahuan Baru
                 </span>
             @endif
         </div>
@@ -125,7 +126,7 @@
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-6">
                 <div class="flex justify-between items-center pb-3 border-b border-slate-100 mb-3">
                     <div class="flex items-center gap-2">
-                        <span class="text-base">🔔</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
                         <h3 class="text-sm font-bold text-slate-800">Pemberitahuan & Notifikasi Terbaru</h3>
                     </div>
                     <form action="{{ route('notifications.markAllRead') }}" method="POST">
@@ -224,9 +225,9 @@
                         <!-- Route & Schedule -->
                         <div class="text-xs text-slate-600 my-4 space-y-1.5 p-3 bg-slate-50 rounded-xl border border-slate-100">
                             <div class="flex justify-between items-center font-semibold">
-                                <span class="text-teal-700 font-bold">📍 {{ $shipment->origin->name ?? 'TBA' }} ({{ $shipment->origin->city ?? '' }})</span>
+                                <span class="text-teal-700 font-bold">{{ $shipment->origin->name ?? 'TBA' }} ({{ $shipment->origin->city ?? '' }})</span>
                                 <span class="text-slate-400">&rarr;</span>
-                                <span class="text-indigo-700 font-bold">🏁 {{ $shipment->destination->name ?? 'TBA' }} ({{ $shipment->destination->city ?? '' }})</span>
+                                <span class="text-indigo-700 font-bold">{{ $shipment->destination->name ?? 'TBA' }} ({{ $shipment->destination->city ?? '' }})</span>
                             </div>
                             <div class="flex justify-between items-center text-[11px] pt-1.5 border-t border-slate-200/60">
                                 <span class="text-slate-500">Target ETA:</span>
@@ -247,7 +248,8 @@
                             </div>
                         @elseif($isDelayed)
                             <div class="mb-4 p-2 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-xs font-semibold flex items-center gap-1.5">
-                                <span>⚠️ Pengiriman terindikasi mengalami keterlambatan jadwal.</span>
+                                <span class="w-2 h-2 rounded-full bg-amber-500 flex-shrink-0"></span>
+                                <span>Pengiriman terindikasi mengalami keterlambatan jadwal.</span>
                             </div>
                         @endif
                     </div>

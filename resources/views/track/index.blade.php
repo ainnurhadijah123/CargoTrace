@@ -860,7 +860,7 @@
                                 <div>
                                     <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
                                         <span>Geographic Routing & Waypoints</span>
-                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-sans">⚓ Jalur Maritim Perairan</span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-sans">Jalur Maritim Perairan</span>
                                     </h3>
                                     <p class="text-[11px] text-slate-500">Rute pelayaran laut & telemetri koordinat kargo maritim.</p>
                                 </div>
@@ -924,7 +924,15 @@
                                         <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-sky-200">Live Weather Telemetry</span>
                                         <h4 class="text-base font-bold mt-0.5">Current Checkpoint</h4>
                                     </div>
-                                    <span class="text-3xl">{{ $weather['icon'] }}</span>
+                                    <div class="p-2 rounded-2xl bg-white/10 border border-white/15 text-sky-200">
+                                        @if(($weather['icon'] ?? '') === 'sun')
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                                        @elseif(in_array($weather['icon'] ?? '', ['rain', 'storm']))
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                        @else
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                                        @endif
+                                    </div>
                                 </div>
                                 <div class="flex items-baseline gap-2 mb-3">
                                     <span class="text-3xl font-black font-mono">{{ $weather['temperature'] }}°C</span>

@@ -68,7 +68,7 @@ class TrackingController extends Controller
             session(['intended_tracking_resi' => $shipment->shipment_number]);
             return redirect()->route('login', [
                 'resi' => $shipment->shipment_number,
-            ])->with('warning', "🔒 Akses Kargo Terlindungi: Silakan masuk ke akun pemilik pesanan ({$shipment->customer?->name}) atau staf logistik untuk melihat rincian pengiriman {$shipment->shipment_number}.");
+            ])->with('warning', "Akses Kargo Terlindungi: Silakan masuk ke akun pemilik pesanan ({$shipment->customer?->name}) atau staf logistik untuk melihat rincian pengiriman {$shipment->shipment_number}.");
         }
 
         // 2. Otorisasi Berbasis Peran (RBAC):
@@ -78,7 +78,7 @@ class TrackingController extends Controller
         $userRole = is_object($user->role) ? $user->role->value : $user->role;
 
         if ($userRole === 'CUSTOMER' && $shipment->customer_id !== $user->id) {
-            return redirect()->route('track.index')->with('error', "🔒 Akses Ditolak: Anda saat ini masuk sebagai {$user->name}. Pengiriman {$shipment->shipment_number} terdaftar atas nama pelanggan lain ({$shipment->customer?->name}). Demi privasi & kerahasiaan kargo, Anda hanya dapat melihat pesanan milik akun Anda sendiri.");
+            return redirect()->route('track.index')->with('error', "Akses Ditolak: Anda saat ini masuk sebagai {$user->name}. Pengiriman {$shipment->shipment_number} terdaftar atas nama pelanggan lain ({$shipment->customer?->name}). Demi privasi & kerahasiaan kargo, Anda hanya dapat melihat pesanan milik akun Anda sendiri.");
         }
 
         $allShipments = Shipment::with(['origin', 'destination', 'carrier', 'customer', 'trackingEvents.location'])

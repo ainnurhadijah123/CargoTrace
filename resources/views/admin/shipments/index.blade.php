@@ -60,8 +60,8 @@
                     <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Kondisi Keterlambatan</label>
                     <select name="delay_status" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white">
                         <option value="">Semua Kondisi</option>
-                        <option value="delayed" {{ request('delay_status') === 'delayed' ? 'selected' : '' }}>⚠️ Terlambat (Delayed)</option>
-                        <option value="on_time" {{ request('delay_status') === 'on_time' ? 'selected' : '' }}>✅ Sesuai Jadwal (On Time)</option>
+                        <option value="delayed" {{ request('delay_status') === 'delayed' ? 'selected' : '' }}>Terlambat (Delayed)</option>
+                        <option value="on_time" {{ request('delay_status') === 'on_time' ? 'selected' : '' }}>Sesuai Jadwal (On Time)</option>
                     </select>
                 </div>
 
@@ -201,7 +201,7 @@
                                     <span class="font-semibold text-slate-800 block">{{ $shipment->expected_arrival_at->format('d M Y, H:i') }}</span>
                                     @if($isDelayed)
                                         <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-200 mt-0.5">
-                                            ⚠️ Terlambat
+                                            Terlambat
                                         </span>
                                     @else
                                         <span class="text-[10px] text-emerald-600 font-semibold">Tepat Waktu</span>

@@ -234,26 +234,26 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         @php
                             $currencyNames = [
-                                'IDR' => ['name' => 'Indonesian Rupiah', 'flag' => '🇮🇩', 'format' => 2],
-                                'EUR' => ['name' => 'Eurozone Euro', 'flag' => '🇪🇺', 'format' => 4],
-                                'SGD' => ['name' => 'Singapore Dollar', 'flag' => '🇸🇬', 'format' => 4],
-                                'CNY' => ['name' => 'Chinese Yuan Renminbi', 'flag' => '🇨🇳', 'format' => 4],
-                                'GBP' => ['name' => 'British Pound Sterling', 'flag' => '🇬🇧', 'format' => 4],
-                                'JPY' => ['name' => 'Japanese Yen', 'flag' => '🇯🇵', 'format' => 2],
-                                'AUD' => ['name' => 'Australian Dollar', 'flag' => '🇦🇺', 'format' => 4],
-                                'AED' => ['name' => 'UAE Dirham', 'flag' => '🇦🇪', 'format' => 4],
-                                'MYR' => ['name' => 'Malaysian Ringgit', 'flag' => '🇲🇾', 'format' => 4],
-                                'EGP' => ['name' => 'Egyptian Pound', 'flag' => '🇪🇬', 'format' => 4],
+                                'IDR' => ['name' => 'Indonesian Rupiah', 'code' => 'ID', 'format' => 2],
+                                'EUR' => ['name' => 'Eurozone Euro', 'code' => 'EU', 'format' => 4],
+                                'SGD' => ['name' => 'Singapore Dollar', 'code' => 'SG', 'format' => 4],
+                                'CNY' => ['name' => 'Chinese Yuan Renminbi', 'code' => 'CN', 'format' => 4],
+                                'GBP' => ['name' => 'British Pound Sterling', 'code' => 'GB', 'format' => 4],
+                                'JPY' => ['name' => 'Japanese Yen', 'code' => 'JP', 'format' => 2],
+                                'AUD' => ['name' => 'Australian Dollar', 'code' => 'AU', 'format' => 4],
+                                'AED' => ['name' => 'UAE Dirham', 'code' => 'AE', 'format' => 4],
+                                'MYR' => ['name' => 'Malaysian Ringgit', 'code' => 'MY', 'format' => 4],
+                                'EGP' => ['name' => 'Egyptian Pound', 'code' => 'EG', 'format' => 4],
                             ];
                         @endphp
 
                         @foreach($ratesData['rates'] as $cur => $val)
                             @php
-                                $meta = $currencyNames[$cur] ?? ['name' => $cur, 'flag' => '🌐', 'format' => 4];
+                                $meta = $currencyNames[$cur] ?? ['name' => $cur, 'code' => substr($cur, 0, 2), 'format' => 4];
                             @endphp
                             <div class="p-3.5 rounded-xl border border-slate-200/90 hover:border-indigo-300 hover:shadow-sm transition bg-slate-50/50 flex items-center justify-between">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <span class="text-2xl flex-shrink-0">{{ $meta['flag'] }}</span>
+                                    <span class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-700 font-mono text-xs font-black flex items-center justify-center flex-shrink-0">{{ $meta['code'] }}</span>
                                     <div class="min-w-0">
                                         <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                                             <span>{{ $cur }}</span>
@@ -302,10 +302,10 @@
                          data-search="{{ strtolower($c['name'] . ' ' . $c['capital'] . ' ' . $c['region'] . ' ' . $c['currency'] . ' ' . implode(' ', $c['major_ports'])) }}">
                         
                         <div>
-                            <!-- Header: Flag & Names -->
+                            <!-- Header: Country Code Badge & Names -->
                             <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3 mb-3">
                                 <div class="flex items-center gap-3">
-                                    <span class="text-3xl p-1 bg-slate-50 rounded-xl border border-slate-100">{{ $c['flag'] }}</span>
+                                    <span class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 font-mono text-xs font-black flex items-center justify-center flex-shrink-0">{{ $c['code'] }}</span>
                                     <div>
                                         <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">{{ $c['name'] }}</h3>
                                         <span class="text-xs text-slate-500 italic">{{ $c['native_name'] }}</span>
@@ -345,7 +345,7 @@
                                 <div class="flex flex-wrap gap-1.5">
                                     @foreach($c['major_ports'] as $port)
                                         <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 border border-sky-100">
-                                            ⚓ {{ $port }}
+                                            {{ $port }}
                                         </span>
                                     @endforeach
                                 </div>

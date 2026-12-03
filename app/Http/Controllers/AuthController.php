@@ -51,7 +51,7 @@ class AuthController extends Controller
                             ->with('success', "Selamat datang kembali, {$user->name}! Rincian kargo {$shipment->shipment_number} berhasil dibuka.");
                     } else {
                         return redirect()->route('customer.dashboard')
-                            ->with('warning', "🔒 Anda masuk sebagai {$user->name}. Pengiriman {$intendedResi} terdaftar atas nama pelanggan lain ({$shipment->customer?->name}), sehingga Anda dialihkan ke portal kargo Anda sendiri.");
+                            ->with('warning', "Anda masuk sebagai {$user->name}. Pengiriman {$intendedResi} terdaftar atas nama pelanggan lain ({$shipment->customer?->name}), sehingga Anda dialihkan ke portal kargo Anda sendiri.");
                     }
                 }
             }

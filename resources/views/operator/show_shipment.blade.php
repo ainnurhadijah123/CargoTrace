@@ -315,7 +315,7 @@
                                     <textarea name="description" rows="2" placeholder="Jelaskan alasan kendala dan tindakan yang diambil..." required class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"></textarea>
                                 </div>
                                 <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white py-2 rounded-xl text-xs font-bold transition shadow-sm">
-                                    ⚠️ Log Exception & Ubah Status
+                                    Log Exception & Ubah Status
                                 </button>
                             </form>
                         </div>
@@ -400,8 +400,9 @@
                                     </span>
                                 </div>
                                 @if($ev->location)
-                                    <p class="text-[11px] font-semibold text-slate-600 mt-0.5">
-                                        📍 {{ $ev->location->name }} ({{ $ev->location->city }})
+                                    <p class="text-[11px] font-semibold text-slate-600 mt-0.5 inline-flex items-center gap-1">
+                                        <svg class="w-3 h-3 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                        {{ $ev->location->name }} ({{ $ev->location->city }})
                                     </p>
                                 @endif
                                 <p class="text-xs text-slate-600 mt-1 {{ $isExc ? 'bg-rose-50 p-2 rounded-lg border border-rose-100 text-rose-800' : '' }}">
@@ -442,7 +443,7 @@
             // Origin Marker
             if (originLat && originLng) {
                 const originMarker = L.marker([originLat, originLng]).addTo(map);
-                originMarker.bindPopup(`<b>📍 Origin: {{ $shipment->origin->name }}</b><br>{{ $shipment->origin->city }}, {{ $shipment->origin->country }}`);
+                originMarker.bindPopup(`<b>Origin: {{ $shipment->origin->name }}</b><br>{{ $shipment->origin->city }}, {{ $shipment->origin->country }}`);
                 points.push([originLat, originLng]);
             }
 
@@ -478,7 +479,7 @@
             // Destination Marker
             if (destLat && destLng) {
                 const destMarker = L.marker([destLat, destLng]).addTo(map);
-                destMarker.bindPopup(`<b>🏁 Destination: {{ $shipment->destination->name }}</b><br>{{ $shipment->destination->city }}, {{ $shipment->destination->country }}`);
+                destMarker.bindPopup(`<b>Destination: {{ $shipment->destination->name }}</b><br>{{ $shipment->destination->city }}, {{ $shipment->destination->country }}`);
                 points.push([destLat, destLng]);
             }
 
@@ -492,7 +493,7 @@
                     const lastPt = seaPoints[seaPoints.length - 1];
                     if (lastPt[1] > 180 && destLat && destLng) {
                         const wrappedDestMarker = L.marker([lastPt[0], lastPt[1]]).addTo(map);
-                        wrappedDestMarker.bindPopup(`<b>🏁 Destination: {{ $shipment->destination->name }}</b><br>{{ $shipment->destination->city }}, {{ $shipment->destination->country }}`);
+                        wrappedDestMarker.bindPopup(`<b>Destination: {{ $shipment->destination->name }}</b><br>{{ $shipment->destination->city }}, {{ $shipment->destination->country }}`);
                     }
                 }
 
