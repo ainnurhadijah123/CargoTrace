@@ -56,12 +56,9 @@
     <aside id="customer-sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-64 bg-[#0c2d57]/90 backdrop-blur-2xl text-sky-100 flex-shrink-0 flex flex-col border-r border-sky-200/20 shadow-2xl transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
         <!-- Brand Header -->
         <div class="p-6 border-b border-sky-200/15 flex items-center justify-between gap-2">
-            <a href="{{ route('customer.dashboard') }}" class="flex items-center gap-2.5 group min-w-0">
-                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center font-mono font-black text-sm shadow-lg shadow-sky-950/30 flex-shrink-0 group-hover:scale-105 transition">GT</span>
-                <div class="min-w-0">
-                    <span class="font-black text-lg tracking-wide text-white block leading-none truncate">GoTrace<span class="text-sky-300">.</span></span>
-                    <span class="text-[10px] text-sky-200/80 font-medium tracking-wider uppercase block mt-1 truncate">Customer Portal</span>
-                </div>
+            <a href="{{ route('customer.dashboard') }}" class="flex flex-col items-start group min-w-0">
+                <img src="{{ asset('images/gotrace-logo.png') }}" alt="GoTrace" class="h-10 w-auto object-contain brightness-0 invert group-hover:scale-105 transition">
+                <span class="text-[10px] text-sky-200/80 font-medium tracking-wider uppercase block mt-1.5 truncate">Customer Portal</span>
             </a>
 
             <!-- Close Button on Mobile -->

@@ -48,8 +48,8 @@
     <nav class="bg-[#eaf1f6]/75 backdrop-blur-md border-b border-white/60 sticky top-0 z-50 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <a href="{{ route('track.index') }}" class="text-2xl font-black text-[#0b1723] tracking-tight flex items-center group">
-                    <span>GoTrace<span class="text-[#2c566e]">.</span></span>
+                <a href="{{ route('track.index') }}" class="flex items-center group" aria-label="GoTrace">
+                    <img src="{{ asset('images/gotrace-logo.png') }}" alt="GoTrace" class="h-9 sm:h-10 w-auto object-contain group-hover:scale-105 transition">
                 </a>
                 <span class="hidden md:inline-flex items-center px-3 py-1 text-[11px] font-bold rounded-full bg-[#c8dde8] text-[#1e3c4f] border border-white/70 shadow-sm">
                     LIVE 3D Telemetry

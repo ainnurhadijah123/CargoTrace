@@ -61,8 +61,8 @@
     <nav class="bg-[#0c1a24]/80 backdrop-blur-xl text-slate-100 sticky top-0 z-50 border-b border-white/10 shadow-lg shadow-black/20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <a href="{{ route('track.index') }}" class="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center group">
-                    <span>GoTrace<span class="text-sky-400">.</span></span>
+                <a href="{{ route('track.index') }}" class="flex items-center group" aria-label="GoTrace">
+                    <img src="{{ asset('images/gotrace-logo.png') }}" alt="GoTrace" class="h-9 sm:h-10 w-auto object-contain brightness-0 invert group-hover:scale-105 transition">
                 </a>
                 <span class="hidden sm:inline-flex items-center px-3 py-1 text-[11px] font-bold rounded-full bg-white/10 text-sky-200 border border-white/15 shadow-sm backdrop-blur">
                     Trade Intelligence Portal

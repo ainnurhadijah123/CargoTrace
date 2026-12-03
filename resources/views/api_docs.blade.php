@@ -42,9 +42,8 @@
     <header class="relative z-10 sticky top-0 bg-white/70 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <a href="{{ route('track.index') }}" class="flex items-center gap-2 font-black text-xl tracking-tight text-[#0b1723] group">
-                    <span class="w-8 h-8 rounded-xl bg-[#0c1a24] text-white flex items-center justify-center font-mono font-bold text-sm shadow-md group-hover:scale-105 transition">GT</span>
-                    <span>GoTrace<span class="text-[#2c566e]">.</span></span>
+                <a href="{{ route('track.index') }}" class="flex items-center group" aria-label="GoTrace">
+                    <img src="{{ asset('images/gotrace-logo.png') }}" alt="GoTrace" class="h-9 w-auto object-contain group-hover:scale-105 transition">
                 </a>
                 <span class="px-2.5 py-0.5 text-[10px] font-mono font-bold tracking-widest uppercase bg-[#2c566e]/10 text-[#2c566e] rounded-full border border-[#2c566e]/20">REST API v1</span>
             </div>

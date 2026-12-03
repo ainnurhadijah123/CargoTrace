@@ -103,16 +103,9 @@
         
         <!-- Sidebar Header / Brand -->
         <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between sidebar-brand-container">
-            <a href="{{ $dashRoute }}" class="flex items-center gap-2 group">
-                <div class="w-9 h-9 rounded-xl bg-{{ $accentColor }}-500/90 border border-white/25 text-white flex items-center justify-center font-black text-base shadow-md group-hover:scale-105 transition flex-shrink-0">
-                    GT
-                </div>
-                <div class="sidebar-brand-text min-w-0">
-                    <span class="font-black text-xl tracking-tight text-white flex items-center leading-none">
-                        GoTrace<span class="text-{{ $accentColor }}-300">.</span>
-                    </span>
-                    <span class="sidebar-subtitle text-[10px] font-semibold text-white/65 block mt-1 truncate">{{ $roleSubtitle }}</span>
-                </div>
+            <a href="{{ $dashRoute }}" class="flex flex-col items-start group min-w-0">
+                <img src="{{ asset('images/gotrace-logo.png') }}" alt="GoTrace" class="h-10 w-auto object-contain brightness-0 invert group-hover:scale-105 transition">
+                <span class="sidebar-subtitle text-[10px] font-semibold text-white/65 block mt-1.5 truncate">{{ $roleSubtitle }}</span>
             </a>
             
             <!-- Mobile Close Button -->

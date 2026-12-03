@@ -43,8 +43,8 @@
     <!-- Navbar Operator (Frosted Ocean Teal Glass) -->
     <nav class="bg-[#0f4c4c]/80 backdrop-blur-xl text-white p-4 shadow-lg flex justify-between items-center sticky top-0 z-30 border-b border-teal-200/25">
         <div class="flex items-center gap-3">
-            <a href="{{ route('operator.dashboard') }}" class="font-black text-xl tracking-wide flex items-center gap-2">
-                GoTrace<span class="text-teal-300">.</span>
+            <a href="{{ route('operator.dashboard') }}" class="flex items-center group" aria-label="GoTrace">
+                <img src="{{ asset('images/gotrace-logo.png') }}" alt="GoTrace" class="h-9 w-auto object-contain brightness-0 invert group-hover:scale-105 transition">
             </a>
             <span class="text-xs font-bold bg-white/15 text-teal-100 border border-white/20 px-2.5 py-1 rounded-lg uppercase tracking-wider font-mono backdrop-blur">Logistics Operator</span>
         </div>

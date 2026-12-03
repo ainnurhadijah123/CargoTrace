@@ -50,8 +50,8 @@
             
             <!-- Brand & Header -->
             <div class="text-center mb-7">
-                <div class="inline-flex items-center mb-2">
-                    <span class="text-2xl sm:text-3xl font-black text-[#0b1723] tracking-tight">GoTrace<span class="text-[#2c566e]">.</span></span>
+                <div class="flex justify-center mb-3">
+                    <img src="{{ asset('images/gotrace-logo.png') }}" alt="GoTrace" class="h-14 sm:h-16 w-auto object-contain">
                 </div>
                 <p class="text-xs font-medium text-slate-500">Registrasi Akun Pelanggan Baru</p>
                 <div class="mt-3 inline-flex items-center px-3 py-1 rounded-full bg-white/70 border border-white/90 text-[10px] font-mono font-bold text-[#1e3c4f] shadow-sm">
