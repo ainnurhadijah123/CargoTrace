@@ -29,41 +29,48 @@
     <style>
         body, .font-mono { font-family: 'Cormorant Garamond', Georgia, serif; }
         .tab-btn.active {
-            background-color: #0c1a24;
+            background-color: rgba(56, 189, 248, 0.22);
             color: #ffffff;
-            box-shadow: 0 4px 12px rgba(12, 26, 36, 0.15);
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            box-shadow: 0 4px 16px rgba(2, 132, 199, 0.2);
         }
-        main .bg-white:not(input):not(select):not(textarea):not(button) {
-            background-color: rgba(255, 255, 255, 0.76);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-color: rgba(255, 255, 255, 0.92);
-            box-shadow: 0 10px 30px rgba(42, 75, 94, 0.08);
+        main .bg-white:not(input):not(select):not(textarea):not(button),
+        footer.bg-white {
+            background-color: rgba(15, 32, 46, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-color: rgba(255, 255, 255, 0.14);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+        }
+        select option {
+            background-color: #0f202e;
+            color: #f1f5f9;
         }
     </style>
 </head>
-<body class="bg-[#eaf1f6] text-slate-800 min-h-screen flex flex-col relative selection:bg-slate-800 selection:text-white">
+<body class="bg-gradient-to-b from-[#0c1a24] via-[#132836] to-[#081219] text-slate-100 min-h-screen flex flex-col relative selection:bg-sky-500 selection:text-white">
 
-    <!-- Ambient Frosted Ice Backdrop -->
+    <!-- Ambient Dark Maritime Orbs -->
     <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div class="absolute -top-32 -left-24 w-96 h-96 bg-sky-200/50 rounded-full filter blur-3xl"></div>
-        <div class="absolute bottom-0 right-0 w-[28rem] h-[28rem] bg-slate-300/45 rounded-full filter blur-3xl"></div>
+        <div class="absolute -top-32 -left-24 w-96 h-96 bg-sky-500/15 rounded-full filter blur-3xl"></div>
+        <div class="absolute top-1/3 right-0 w-[30rem] h-[30rem] bg-indigo-500/10 rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-teal-500/10 rounded-full filter blur-3xl"></div>
     </div>
 
-    <!-- Navbar (Frosted Ice Glassmorphism matching Landing Page) -->
-    <nav class="bg-[#eaf1f6]/75 backdrop-blur-md text-slate-800 sticky top-0 z-50 border-b border-white/70 shadow-sm">
+    <!-- Navbar (Dark Maritime Frosted Glass) -->
+    <nav class="bg-[#0c1a24]/80 backdrop-blur-xl text-slate-100 sticky top-0 z-50 border-b border-white/10 shadow-lg shadow-black/20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <a href="{{ route('track.index') }}" class="text-xl sm:text-2xl font-black text-[#0b1723] tracking-tight flex items-center group">
-                    <span>GoTrace<span class="text-[#2c566e]">.</span></span>
+                <a href="{{ route('track.index') }}" class="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center group">
+                    <span>GoTrace<span class="text-sky-400">.</span></span>
                 </a>
-                <span class="hidden sm:inline-flex items-center px-3 py-1 text-[11px] font-bold rounded-full bg-white/70 text-[#1e3c4f] border border-white/90 shadow-sm">
+                <span class="hidden sm:inline-flex items-center px-3 py-1 text-[11px] font-bold rounded-full bg-white/10 text-sky-200 border border-white/15 shadow-sm backdrop-blur">
                     Trade Intelligence Portal
                 </span>
             </div>
 
             <div class="flex items-center gap-2 sm:gap-4">
-                <a href="{{ route('track.index') }}" class="text-xs font-bold text-[#1e3c4f] hover:text-[#0b1723] px-3 py-2 rounded-xl bg-white/60 hover:bg-white border border-white/80 transition shadow-xs">
+                <a href="{{ route('track.index') }}" class="text-xs font-bold text-sky-100 hover:text-white px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition">
                     <span>Pelacakan Kargo</span>
                 </a>
 
@@ -76,12 +83,12 @@
                             default => route('customer.dashboard'),
                         };
                     @endphp
-                    <a href="{{ $dashRoute }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-4 py-2 rounded-full transition flex items-center gap-1.5">
+                    <a href="{{ $dashRoute }}" class="text-xs font-bold text-[#0c1a24] bg-white hover:bg-sky-100 shadow-md px-4 py-2 rounded-full transition flex items-center gap-1.5">
                         <span>Dashboard ({{ $userRole }})</span>
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-4 py-2 rounded-full transition">
+                    <a href="{{ route('login') }}" class="text-xs font-bold text-[#0c1a24] bg-white hover:bg-sky-100 shadow-md px-4 py-2 rounded-full transition">
                         Sign In
                     </a>
                 @endauth
@@ -90,7 +97,7 @@
     </nav>
 
     <!-- Hero Header -->
-    <header class="bg-gradient-to-b from-[#0c1a24] to-[#142938] text-white pt-10 pb-16 px-4 sm:px-6 lg:px-8 border-b border-slate-700/60 shadow-inner">
+    <header class="bg-gradient-to-b from-[#0c1a24]/70 via-[#142938]/40 to-transparent text-white pt-10 pb-10 px-4 sm:px-6 lg:px-8 border-b border-white/10 relative z-10">
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                 <div>
@@ -126,7 +133,7 @@
             </div>
 
             <!-- Tab Switcher Bar -->
-            <div class="mt-8 flex flex-wrap gap-2 p-1.5 bg-slate-900/70 backdrop-blur-md rounded-2xl border border-slate-700/60 max-w-fit">
+            <div class="mt-8 flex flex-wrap gap-2 p-1.5 bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 max-w-fit">
                 <button type="button" onclick="switchTab('rates')" id="tab-rates-btn" class="tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
                     <span>Nilai Tukar Mata Uang</span>
                 </button>
@@ -149,16 +156,16 @@
         <div id="section-rates" class="space-y-6">
             
             <!-- Quick Alert for FX Status -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-white/15 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h2 class="text-sm font-bold text-slate-900">Live Forex Exchange Feed (Base Currency: USD)</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">
-                        Status: <span class="font-bold text-emerald-600">{{ $ratesData['is_live'] ? 'Terkoneksi API Global' : 'Fallback Cadangan' }}</span> &bull; 
-                        Pembaruan Terakhir: <span class="font-mono text-slate-700">{{ $ratesData['last_updated'] }}</span>
+                    <h2 class="text-sm font-bold text-white">Live Forex Exchange Feed (Base Currency: USD)</h2>
+                    <p class="text-xs text-slate-300 mt-0.5">
+                        Status: <span class="font-bold text-emerald-400">{{ $ratesData['is_live'] ? 'Terkoneksi API Global' : 'Fallback Cadangan' }}</span> &bull; 
+                        Pembaruan Terakhir: <span class="font-mono text-slate-200">{{ $ratesData['last_updated'] }}</span>
                     </p>
                 </div>
                 <div class="text-right">
-                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-mono font-bold">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 text-sky-200 border border-white/15 text-xs font-mono font-bold">
                         1 USD = Rp {{ number_format($ratesData['rates']['IDR'] ?? 15950, 0, ',', '.') }}
                     </span>
                 </div>
@@ -168,24 +175,24 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 
                 <!-- Interactive Converter (Left 5 Cols) -->
-                <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-white/15 shadow-sm flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
-                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Kalkulator Konversi Valuta Asing</h3>
-                            <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">Instan</span>
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                            <h3 class="font-bold text-white text-sm sm:text-base">Kalkulator Konversi Valuta Asing</h3>
+                            <span class="text-[11px] font-bold text-sky-300 bg-sky-500/15 border border-sky-400/25 px-2.5 py-0.5 rounded-full">Instan</span>
                         </div>
 
                         <!-- Amount Input -->
                         <div class="mb-4">
-                            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Jumlah Nominal</label>
-                            <input type="number" id="calc-amount" value="1000" min="0" step="any" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 font-mono font-bold text-lg bg-slate-50/50">
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Jumlah Nominal</label>
+                            <input type="number" id="calc-amount" value="1000" min="0" step="any" class="w-full px-4 py-2.5 rounded-xl border border-white/15 focus:ring-2 focus:ring-sky-400 focus:border-sky-400 text-white font-mono font-bold text-lg bg-slate-900/70">
                         </div>
 
                         <!-- From / To Selector -->
                         <div class="grid grid-cols-2 gap-3 mb-4">
                             <div>
-                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Dari Mata Uang</label>
-                                <select id="calc-from" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-mono font-bold text-sm bg-white focus:ring-2 focus:ring-indigo-500">
+                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Dari Mata Uang</label>
+                                <select id="calc-from" class="w-full px-3 py-2.5 rounded-xl border border-white/15 text-white font-mono font-bold text-sm bg-slate-900/70 focus:ring-2 focus:ring-sky-400">
                                     <option value="USD" selected>USD (US Dollar)</option>
                                     <option value="IDR">IDR (Rupiah)</option>
                                     <option value="EUR">EUR (Euro)</option>
@@ -197,8 +204,8 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Ke Mata Uang</label>
-                                <select id="calc-to" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-mono font-bold text-sm bg-white focus:ring-2 focus:ring-indigo-500">
+                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Ke Mata Uang</label>
+                                <select id="calc-to" class="w-full px-3 py-2.5 rounded-xl border border-white/15 text-white font-mono font-bold text-sm bg-slate-900/70 focus:ring-2 focus:ring-sky-400">
                                     <option value="IDR" selected>IDR (Rupiah)</option>
                                     <option value="USD">USD (US Dollar)</option>
                                     <option value="EUR">EUR (Euro)</option>
@@ -212,28 +219,28 @@
                         </div>
 
                         <!-- Result Display Box -->
-                        <div class="p-4 rounded-xl bg-slate-900 text-white mt-6 border border-slate-800">
+                        <div class="p-4 rounded-xl bg-black/35 text-white mt-6 border border-white/10">
                             <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Hasil Konversi Kurs Acuan</div>
                             <div class="mt-2 text-2xl font-mono font-black text-emerald-400 break-words" id="calc-result">
                                 Rp 15.950.000
                             </div>
-                            <div class="mt-1 text-[11px] text-slate-400 font-mono" id="calc-rate-info">
+                            <div class="mt-1 text-[11px] text-slate-300 font-mono" id="calc-rate-info">
                                 Kurs: 1 USD = 15.950,00 IDR
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-6 pt-4 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+                    <div class="mt-6 pt-4 border-t border-white/10 text-[11px] text-slate-400 leading-relaxed">
                         &ast; Nilai kurs dihitung berdasarkan acuan open exchange rates internasional. Estimasi digunakan untuk perencanaan biaya logistik kargo ekspor/impor.
                     </div>
                 </div>
 
                 <!-- Currency Rate Cards Grid (Right 7 Cols) -->
-                <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-white/15 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
                         <div>
-                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Daftar Kurs Valuta Utama Rantai Pasok (1 USD)</h3>
-                            <p class="text-xs text-slate-500">Nilai tukar mata uang negara-negara poros maritim internasional terhadap Dollar AS</p>
+                            <h3 class="font-bold text-white text-sm sm:text-base">Daftar Kurs Valuta Utama Rantai Pasok (1 USD)</h3>
+                            <p class="text-xs text-slate-300">Nilai tukar mata uang negara-negara poros maritim internasional terhadap Dollar AS</p>
                         </div>
                     </div>
 
@@ -257,22 +264,22 @@
                             @php
                                 $meta = $currencyNames[$cur] ?? ['name' => $cur, 'code' => substr($cur, 0, 2), 'format' => 4];
                             @endphp
-                            <div class="p-3.5 rounded-xl border border-slate-200/90 hover:border-indigo-300 hover:shadow-sm transition bg-slate-50/50 flex items-center justify-between">
+                            <div class="p-3.5 rounded-xl border border-white/10 hover:border-sky-400/40 hover:bg-white/10 transition bg-white/5 flex items-center justify-between">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <span class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-700 font-mono text-xs font-black flex items-center justify-center flex-shrink-0">{{ $meta['code'] }}</span>
+                                    <span class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/25 text-sky-300 font-mono text-xs font-black flex items-center justify-center flex-shrink-0">{{ $meta['code'] }}</span>
                                     <div class="min-w-0">
-                                        <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
                                             <span>{{ $cur }}</span>
-                                            <span class="text-[10px] font-normal text-slate-500 truncate">({{ $meta['name'] }})</span>
+                                            <span class="text-[10px] font-normal text-slate-400 truncate">({{ $meta['name'] }})</span>
                                         </div>
-                                        <div class="text-[11px] text-slate-500 font-mono">1 USD =</div>
+                                        <div class="text-[11px] text-slate-400 font-mono">1 USD =</div>
                                     </div>
                                 </div>
                                 <div class="text-right flex-shrink-0">
-                                    <div class="text-sm font-mono font-black text-slate-900">
+                                    <div class="text-sm font-mono font-black text-white">
                                         {{ number_format($val, $meta['format'], ',', '.') }}
                                     </div>
-                                    <span class="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Active</span>
+                                    <span class="text-[10px] font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-400/20 px-1.5 py-0.5 rounded">Active</span>
                                 </div>
                             </div>
                         @endforeach
@@ -288,65 +295,65 @@
         <div id="section-countries" class="hidden space-y-6">
             
             <!-- Filter & Search Card -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-white/15 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h2 class="text-base font-bold text-slate-900">Profil Negara & Pelabuhan Mitra Maritim</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Informasi demografi, mata uang, pelabuhan utama, dan koridor perdagangan lintas benua.</p>
+                    <h2 class="text-base font-bold text-white">Profil Negara & Pelabuhan Mitra Maritim</h2>
+                    <p class="text-xs text-slate-300 mt-0.5">Informasi demografi, mata uang, pelabuhan utama, dan koridor perdagangan lintas benua.</p>
                 </div>
                 <div class="w-full sm:w-72">
-                    <input type="text" id="country-search-input" placeholder="Cari negara, pelabuhan, atau mata uang..." class="w-full px-4 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50/50">
+                    <input type="text" id="country-search-input" placeholder="Cari negara, pelabuhan, atau mata uang..." class="w-full px-4 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 focus:ring-2 focus:ring-sky-400 focus:border-sky-400 bg-slate-900/70">
                 </div>
             </div>
 
             <!-- Country Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="countries-grid">
                 @foreach($countries as $c)
-                    <div class="country-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between"
+                    <div class="country-card bg-white rounded-2xl border border-white/15 shadow-sm hover:border-sky-400/35 transition p-5 flex flex-col justify-between"
                          data-search="{{ strtolower($c['name'] . ' ' . $c['capital'] . ' ' . $c['region'] . ' ' . $c['currency'] . ' ' . implode(' ', $c['major_ports'])) }}">
                         
                         <div>
                             <!-- Header: Country Code Badge & Names -->
-                            <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3 mb-3">
+                            <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-3 mb-3">
                                 <div class="flex items-center gap-3">
-                                    <span class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 font-mono text-xs font-black flex items-center justify-center flex-shrink-0">{{ $c['code'] }}</span>
+                                    <span class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 text-sky-200 font-mono text-xs font-black flex items-center justify-center flex-shrink-0">{{ $c['code'] }}</span>
                                     <div>
-                                        <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">{{ $c['name'] }}</h3>
-                                        <span class="text-xs text-slate-500 italic">{{ $c['native_name'] }}</span>
+                                        <h3 class="font-bold text-white text-sm sm:text-base leading-snug">{{ $c['name'] }}</h3>
+                                        <span class="text-xs text-slate-400 italic">{{ $c['native_name'] }}</span>
                                     </div>
                                 </div>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 uppercase tracking-wide">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 uppercase tracking-wide">
                                     {{ $c['trade_status'] ?? 'Active' }}
                                 </span>
                             </div>
 
                             <!-- Meta Details -->
                             <div class="grid grid-cols-2 gap-2 text-xs mb-4">
-                                <div class="p-2 rounded-lg bg-slate-50">
+                                <div class="p-2 rounded-lg bg-white/5 border border-white/10">
                                     <div class="text-[10px] font-semibold text-slate-400 uppercase">Ibu Kota</div>
-                                    <div class="font-bold text-slate-800 truncate">{{ $c['capital'] }}</div>
+                                    <div class="font-bold text-slate-100 truncate">{{ $c['capital'] }}</div>
                                 </div>
-                                <div class="p-2 rounded-lg bg-slate-50">
+                                <div class="p-2 rounded-lg bg-white/5 border border-white/10">
                                     <div class="text-[10px] font-semibold text-slate-400 uppercase">Kawasan</div>
-                                    <div class="font-bold text-slate-800 truncate">{{ $c['region'] }}</div>
+                                    <div class="font-bold text-slate-100 truncate">{{ $c['region'] }}</div>
                                 </div>
-                                <div class="p-2 rounded-lg bg-slate-50">
+                                <div class="p-2 rounded-lg bg-white/5 border border-white/10">
                                     <div class="text-[10px] font-semibold text-slate-400 uppercase">Mata Uang</div>
-                                    <div class="font-mono font-bold text-slate-800 truncate">{{ $c['currency'] }}</div>
+                                    <div class="font-mono font-bold text-slate-100 truncate">{{ $c['currency'] }}</div>
                                 </div>
-                                <div class="p-2 rounded-lg bg-slate-50">
+                                <div class="p-2 rounded-lg bg-white/5 border border-white/10">
                                     <div class="text-[10px] font-semibold text-slate-400 uppercase">Populasi</div>
-                                    <div class="font-mono font-bold text-slate-800 truncate">{{ $c['population'] }}</div>
+                                    <div class="font-mono font-bold text-slate-100 truncate">{{ $c['population'] }}</div>
                                 </div>
                             </div>
 
                             <!-- Major Seaports -->
                             <div class="mb-3">
-                                <div class="text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                                <div class="text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">
                                     <span>Pelabuhan Internasional Utama</span>
                                 </div>
                                 <div class="flex flex-wrap gap-1.5">
                                     @foreach($c['major_ports'] as $port)
-                                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 border border-sky-100">
+                                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-200 border border-sky-400/25">
                                             {{ $port }}
                                         </span>
                                     @endforeach
@@ -355,9 +362,9 @@
                         </div>
 
                         <!-- Trade Corridor Badge -->
-                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                            <span class="text-slate-500">Koridor Perdagangan:</span>
-                            <span class="font-bold text-slate-800 text-right">{{ $c['corridor'] ?? '-' }}</span>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
+                            <span class="text-slate-400">Koridor Perdagangan:</span>
+                            <span class="font-bold text-white text-right">{{ $c['corridor'] ?? '-' }}</span>
                         </div>
 
                     </div>
@@ -372,25 +379,25 @@
         <div id="section-news" class="hidden space-y-6">
             
             <!-- Feed Header -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-white/15 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h2 class="text-base font-bold text-slate-900">Warta Logistik Maritim & Rantai Pasok Internasional</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Berita terkini mengenai rute kapal kontainer, cuaca ekstrem, regulasi pelabuhan, dan efisiensi logistik global.</p>
+                    <h2 class="text-base font-bold text-white">Warta Logistik Maritim & Rantai Pasok Internasional</h2>
+                    <p class="text-xs text-slate-300 mt-0.5">Berita terkini mengenai rute kapal kontainer, cuaca ekstrem, regulasi pelabuhan, dan efisiensi logistik global.</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span class="text-xs font-mono font-bold text-slate-600">Feed Aktif & Terverifikasi</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-xs font-mono font-bold text-slate-200">Feed Aktif & Terverifikasi</span>
                 </div>
             </div>
 
             <!-- News Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($news as $item)
-                    <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+                    <article class="bg-white rounded-2xl border border-white/15 shadow-sm hover:border-sky-400/35 transition overflow-hidden flex flex-col justify-between">
                         <div class="p-5">
                             <!-- Category and Meta -->
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider bg-slate-100 text-slate-700">
+                                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider bg-white/10 text-sky-200 border border-white/10">
                                     {{ $item['category'] }}
                                 </span>
                                 <span class="text-[11px] font-mono text-slate-400">
@@ -399,19 +406,19 @@
                             </div>
 
                             <!-- News Title -->
-                            <h3 class="font-bold text-slate-900 text-base leading-snug hover:text-indigo-600 transition mb-2">
+                            <h3 class="font-bold text-white text-base leading-snug hover:text-sky-300 transition mb-2">
                                 {{ $item['title'] }}
                             </h3>
 
                             <!-- Summary -->
-                            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
                                 {{ $item['summary'] }}
                             </p>
                         </div>
 
                         <!-- Footer / Source -->
-                        <div class="p-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between text-xs">
-                            <span class="text-slate-500 font-semibold">{{ $item['source'] }}</span>
+                        <div class="p-4 bg-black/20 border-t border-white/10 flex items-center justify-between text-xs">
+                            <span class="text-slate-300 font-semibold">{{ $item['source'] }}</span>
                             <span class="text-[11px] font-mono text-slate-400">
                                 {{ $item['published_at'] }}
                             </span>
@@ -425,12 +432,12 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <footer class="bg-white border-t border-white/10 mt-12 py-8 text-center text-xs text-slate-400 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
-            <div class="flex justify-center gap-4 text-[11px] pt-2 text-indigo-600 font-medium">
-                <a href="{{ route('track.index') }}" class="hover:underline">Portal Pelacakan Kargo</a> &bull;
-                <a href="{{ route('intelligence.index') }}" class="hover:underline">Global Intelligence</a> &bull;
-                <a href="{{ route('login') }}" class="hover:underline">Sistem Manajemen Internal</a>
+            <div class="flex justify-center gap-4 text-[11px] pt-2 text-sky-300 font-medium">
+                <a href="{{ route('track.index') }}" class="hover:text-sky-200 hover:underline">Portal Pelacakan Kargo</a> &bull;
+                <a href="{{ route('intelligence.index') }}" class="hover:text-sky-200 hover:underline">Global Intelligence</a> &bull;
+                <a href="{{ route('login') }}" class="hover:text-sky-200 hover:underline">Sistem Manajemen Internal</a>
             </div>
         </div>
     </footer>
