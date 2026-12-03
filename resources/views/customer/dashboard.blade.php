@@ -23,42 +23,56 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
     <style>
         body, .font-mono { font-family: 'Cormorant Garamond', Georgia, serif; }
+        main .bg-white:not(input):not(select):not(textarea):not(button),
+        footer.bg-white {
+            background-color: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-color: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 10px 30px rgba(2, 132, 199, 0.08);
+        }
     </style>
 </head>
-<body class="bg-[#f4f7fa] text-slate-800 flex flex-col min-h-screen selection:bg-indigo-600 selection:text-white">
-    <!-- Navbar Modern GoTrace -->
-    <nav class="bg-[#0c1a24] text-white px-4 sm:px-6 py-3.5 shadow-md flex justify-between items-center sticky top-0 z-30 border-b border-slate-800">
+<body class="bg-gradient-to-br from-[#e0f2fe] via-[#eff6ff] to-[#dbeafe] text-slate-800 flex flex-col min-h-screen relative selection:bg-sky-600 selection:text-white">
+    <!-- Ambient Sapphire Blue Glass Orbs -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-32 -left-24 w-96 h-96 bg-sky-300/45 rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-0 right-10 w-[28rem] h-[28rem] bg-blue-300/40 rounded-full filter blur-3xl"></div>
+    </div>
+
+    <!-- Navbar Frosted Sapphire Glass GoTrace -->
+    <nav class="bg-[#0c2d57]/82 backdrop-blur-xl text-white px-4 sm:px-6 py-3.5 shadow-lg flex justify-between items-center sticky top-0 z-30 border-b border-sky-200/25">
         <div class="flex items-center gap-3">
             <a href="{{ route('customer.dashboard') }}" class="font-black text-xl tracking-wide flex items-center gap-1.5 group">
-                <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-mono font-bold text-xs shadow-md group-hover:scale-105 transition">GT</span>
-                <span class="text-white">GoTrace<span class="text-indigo-400">.</span></span>
+                <span class="w-8 h-8 rounded-xl bg-sky-500 text-white flex items-center justify-center font-mono font-bold text-xs shadow-md group-hover:scale-105 transition">GT</span>
+                <span class="text-white">GoTrace<span class="text-sky-300">.</span></span>
             </a>
-            <span class="text-[10px] font-bold bg-slate-800 text-indigo-300 border border-slate-700/80 px-2.5 py-0.5 rounded-full uppercase tracking-wider hidden sm:inline-block">Customer Portal</span>
+            <span class="text-[10px] font-bold bg-white/15 text-sky-100 border border-white/20 px-2.5 py-0.5 rounded-full uppercase tracking-wider hidden sm:inline-block backdrop-blur">Customer Portal</span>
         </div>
         
         <div class="flex items-center gap-3 sm:gap-4">
             <div class="flex items-center gap-2">
-                <div class="w-7 h-7 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center text-xs font-bold">
+                <div class="w-7 h-7 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/30 flex items-center justify-center text-xs font-bold">
                     {{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}
                 </div>
-                <span class="text-xs font-semibold text-slate-300 hidden sm:inline">{{ auth()->user()->name }}</span>
+                <span class="text-xs font-semibold text-sky-100 hidden sm:inline">{{ auth()->user()->name }}</span>
             </div>
 
-            <a href="{{ route('intelligence.index') }}" target="_blank" class="text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1 py-1.5 px-3 rounded-xl hover:bg-slate-800">
+            <a href="{{ route('intelligence.index') }}" target="_blank" class="text-xs font-semibold text-sky-100 hover:text-white transition flex items-center gap-1 py-1.5 px-3 rounded-xl hover:bg-white/10">
                 <span class="hidden md:inline">Global Intelligence</span>
                 <span class="md:hidden">Info</span>
-                <span class="text-indigo-400">&nearr;</span>
+                <span class="text-sky-300">&nearr;</span>
             </a>
 
-            <a href="{{ route('track.index') }}" target="_blank" class="text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1 py-1.5 px-3 rounded-xl hover:bg-slate-800">
+            <a href="{{ route('track.index') }}" target="_blank" class="text-xs font-semibold text-sky-100 hover:text-white transition flex items-center gap-1 py-1.5 px-3 rounded-xl hover:bg-white/10">
                 <span class="hidden md:inline">Lacak Resi Publik</span>
                 <span class="md:hidden">Publik</span>
-                <span class="text-indigo-400">&nearr;</span>
+                <span class="text-sky-300">&nearr;</span>
             </a>
 
             <form action="{{ route('logout') }}" method="POST" class="inline m-0">
                 @csrf
-                <button type="submit" class="bg-rose-600/80 hover:bg-rose-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1">
+                <button type="submit" class="bg-rose-600/80 hover:bg-rose-600 border border-white/15 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                     <span>Logout</span>
                 </button>
@@ -67,7 +81,7 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="flex-grow p-6 md:p-8 max-w-6xl mx-auto w-full">
+    <main class="flex-grow p-6 md:p-8 max-w-6xl mx-auto w-full relative z-10">
         <!-- Header -->
         <div class="mb-6 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
             <div>
@@ -196,7 +210,7 @@
                         <option value="{{ $st }}" {{ request('status') === $st ? 'selected' : '' }}>{{ $st }}</option>
                     @endforeach
                 </select>
-                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition shadow-sm">
+                <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition shadow-md shadow-sky-900/15">
                     Cari Kiriman
                 </button>
             </form>
@@ -267,10 +281,10 @@
                     </div>
 
                     <div class="flex items-center gap-2 mt-2">
-                        <a href="{{ route('customer.shipments.show', $shipment->shipment_number) }}" class="flex-1 text-center bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white font-bold py-2.5 rounded-xl transition text-xs border border-indigo-200">
+                        <a href="{{ route('customer.shipments.show', $shipment->shipment_number) }}" class="flex-1 text-center bg-sky-50/80 hover:bg-sky-600 text-sky-700 hover:text-white font-bold py-2.5 rounded-xl transition text-xs border border-sky-200">
                             Lihat Peta Rute & Timeline &rarr;
                         </a>
-                        <a href="{{ route('shipments.print', $shipment->shipment_number) }}" target="_blank" class="p-2.5 bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 rounded-xl transition border border-slate-200 shadow-sm" title="Cetak Struk / Resi Pengiriman">
+                        <a href="{{ route('shipments.print', $shipment->shipment_number) }}" target="_blank" class="p-2.5 bg-white/70 hover:bg-sky-50 text-slate-600 hover:text-sky-700 rounded-xl transition border border-white/90 shadow-sm" title="Cetak Struk / Resi Pengiriman">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                         </a>
                     </div>
@@ -290,7 +304,7 @@
     </main>
     
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 p-4 text-center text-xs text-slate-500 mt-8">
+    <footer class="bg-white border-t border-slate-200 p-4 text-center text-xs text-slate-500 mt-8 relative z-10">
         &copy; {{ date('Y') }} GoTrace &bull; Global Shipment Visibility & Tracking Platform
     </footer>
 </body>

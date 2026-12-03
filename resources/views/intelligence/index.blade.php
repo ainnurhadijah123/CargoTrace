@@ -33,29 +33,42 @@
             color: #ffffff;
             box-shadow: 0 4px 12px rgba(12, 26, 36, 0.15);
         }
+        main .bg-white:not(input):not(select):not(textarea):not(button) {
+            background-color: rgba(255, 255, 255, 0.76);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-color: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 10px 30px rgba(42, 75, 94, 0.08);
+        }
     </style>
 </head>
-<body class="bg-[#f0f4f8] text-slate-800 min-h-screen flex flex-col selection:bg-slate-800 selection:text-white">
+<body class="bg-[#eaf1f6] text-slate-800 min-h-screen flex flex-col relative selection:bg-slate-800 selection:text-white">
 
-    <!-- Navbar -->
-    <nav class="bg-[#0c1a24] text-white sticky top-0 z-50 border-b border-slate-800 shadow-md">
+    <!-- Ambient Frosted Ice Backdrop -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-32 -left-24 w-96 h-96 bg-sky-200/50 rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-[28rem] h-[28rem] bg-slate-300/45 rounded-full filter blur-3xl"></div>
+    </div>
+
+    <!-- Navbar (Frosted Ice Glassmorphism matching Landing Page) -->
+    <nav class="bg-[#eaf1f6]/75 backdrop-blur-md text-slate-800 sticky top-0 z-50 border-b border-white/70 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <a href="{{ route('track.index') }}" class="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2.5 group">
-                    <span class="p-1.5 rounded-xl bg-indigo-600 text-white shadow-md group-hover:scale-105 transition">
+                <a href="{{ route('track.index') }}" class="text-xl sm:text-2xl font-black text-[#0b1723] tracking-tight flex items-center gap-2.5 group">
+                    <span class="p-1.5 rounded-xl bg-[#0c1a24] text-white shadow-md group-hover:scale-105 transition">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
                     </span>
-                    <span>GoTrace<span class="text-indigo-400">.</span></span>
+                    <span>GoTrace<span class="text-[#2c566e]">.</span></span>
                 </a>
-                <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold rounded-full bg-white/70 text-[#1e3c4f] border border-white/90 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-[#2a6d85] animate-pulse"></span>
                     Trade Intelligence Portal
                 </span>
             </div>
 
             <div class="flex items-center gap-2 sm:gap-4">
-                <a href="{{ route('track.index') }}" class="text-xs font-bold text-slate-300 hover:text-white px-3 py-2 rounded-xl hover:bg-slate-800 transition flex items-center gap-1">
-                    <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <a href="{{ route('track.index') }}" class="text-xs font-bold text-[#1e3c4f] hover:text-[#0b1723] px-3 py-2 rounded-xl bg-white/60 hover:bg-white border border-white/80 transition flex items-center gap-1 shadow-xs">
+                    <svg class="w-4 h-4 text-[#2c566e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     <span>Pelacakan Kargo</span>
                 </a>
 
@@ -68,12 +81,12 @@
                             default => route('customer.dashboard'),
                         };
                     @endphp
-                    <a href="{{ $dashRoute }}" class="text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md px-4 py-2 rounded-full transition flex items-center gap-1.5">
+                    <a href="{{ $dashRoute }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-4 py-2 rounded-full transition flex items-center gap-1.5">
                         <span>Dashboard ({{ $userRole }})</span>
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="text-xs font-bold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 shadow-sm px-4 py-2 rounded-full transition">
+                    <a href="{{ route('login') }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-4 py-2 rounded-full transition">
                         Sign In
                     </a>
                 @endauth
@@ -137,7 +150,7 @@
     </header>
 
     <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full relative z-10">
 
         <!-- ============================================================= -->
         <!-- TAB 1: NILAI TUKAR MATA UANG (RATES & CONVERTER)             -->

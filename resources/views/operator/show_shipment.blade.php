@@ -25,16 +25,29 @@
     <style>
         body, .font-mono { font-family: 'Cormorant Garamond', Georgia, serif; }
         #map { height: 380px; z-index: 1; border-radius: 0.75rem; }
+        main .bg-white:not(input):not(select):not(textarea):not(button) {
+            background-color: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-color: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 10px 30px rgba(13, 148, 136, 0.08);
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
-    <!-- Navbar (Tema Teal) -->
-    <nav class="bg-teal-700 text-white p-4 shadow-md flex justify-between items-center sticky top-0 z-30">
+<body class="bg-gradient-to-br from-[#dffaf5] via-[#ecfeff] to-[#e0f2fe] text-slate-800 flex flex-col min-h-screen relative selection:bg-teal-700 selection:text-white">
+    <!-- Ambient Ocean Teal Glass Orbs -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-32 -left-24 w-96 h-96 bg-teal-300/45 rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-0 right-10 w-[28rem] h-[28rem] bg-cyan-300/40 rounded-full filter blur-3xl"></div>
+    </div>
+
+    <!-- Navbar (Frosted Ocean Teal Glass) -->
+    <nav class="bg-[#0f4c4c]/80 backdrop-blur-xl text-white p-4 shadow-lg flex justify-between items-center sticky top-0 z-30 border-b border-teal-200/25">
         <div class="flex items-center gap-3">
             <a href="{{ route('operator.dashboard') }}" class="font-black text-xl tracking-wide flex items-center gap-2">
                 GoTrace<span class="text-teal-300">.</span>
             </a>
-            <span class="text-xs font-bold bg-teal-800 text-teal-200 px-2.5 py-1 rounded-lg uppercase tracking-wider">Logistics Operator</span>
+            <span class="text-xs font-bold bg-white/15 text-teal-100 border border-white/20 px-2.5 py-1 rounded-lg uppercase tracking-wider backdrop-blur">Logistics Operator</span>
         </div>
         <div class="flex items-center gap-4">
             <a href="{{ route('operator.dashboard') }}" class="text-xs font-bold text-teal-100 hover:text-white transition flex items-center gap-1">
@@ -42,7 +55,7 @@
             </a>
             <form action="{{ route('logout') }}" method="POST" class="inline m-0">
                 @csrf
-                <button type="submit" class="bg-teal-800 hover:bg-rose-600 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-sm">
+                <button type="submit" class="bg-white/15 hover:bg-rose-600/85 border border-white/20 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-sm">
                     Logout
                 </button>
             </form>
@@ -50,7 +63,7 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="flex-grow p-6 md:p-8 max-w-7xl mx-auto w-full">
+    <main class="flex-grow p-6 md:p-8 max-w-7xl mx-auto w-full relative z-10">
         <!-- Header -->
         <div class="mb-6 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
             <div>
