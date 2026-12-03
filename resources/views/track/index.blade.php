@@ -6,6 +6,19 @@
     <title>GoTrace - Global Shipment Visibility & Real-Time Tracking</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        mono: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
     
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -13,14 +26,13 @@
     <!-- GoTrace Maritime Sea Routing Engine -->
     <script src="{{ asset('js/maritime-routing.js') }}"></script>
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts (Cormorant Garamond — Catchy Mager Alternative) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
     
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        body, .font-mono { font-family: 'Cormorant Garamond', Georgia, serif; }
         .leaflet-routing-container, .leaflet-routing-container-hide, .leaflet-right { display: none !important; }
         
         /* Custom scrollbar for frosted drawer */

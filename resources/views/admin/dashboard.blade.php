@@ -238,7 +238,7 @@
 
                     var marker = L.marker([shipment.lat, shipment.lng], { icon: customIcon }).addTo(map);
                     marker.bindPopup(`
-                        <div style="font-family:sans-serif; text-align:center; padding:4px;">
+                        <div style="font-family:'Cormorant Garamond',Georgia,serif; text-align:center; padding:4px;">
                             <b style="color:#4338ca; font-size:12px; display:block; margin-bottom:4px;">${shipment.resi}</b>
                             <span style="font-size:10px; font-weight:bold; padding:2px 6px; border-radius:4px; background:#f1f5f9; text-transform:uppercase;">${shipment.status}</span>
                             <p style="font-size:11px; color:#64748b; margin-top:6px; margin-bottom:2px;">${shipment.lokasi}</p>
