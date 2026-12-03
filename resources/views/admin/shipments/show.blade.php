@@ -29,10 +29,9 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <a href="{{ route('admin.shipments.index') }}" class="px-3.5 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-bold transition shadow-sm">
-                &larr; Back to List
+                Back to List
             </a>
-            <a href="{{ route('admin.shipments.print', $shipment) }}" target="_blank" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            <a href="{{ route('admin.shipments.print', $shipment) }}" target="_blank" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition shadow-sm">
                 Print Resi
             </a>
             <a href="{{ route('admin.shipments.edit', $shipment) }}" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-sm">
@@ -189,8 +188,7 @@
             <!-- Action Form 1: Add Tracking Event & Transition Status -->
             @if(!in_array(strtoupper($shipment->status), ['DELIVERED', 'CANCELLED']))
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
-                        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <h3 class="text-sm font-bold text-slate-800 mb-3">
                         Log Tracking Event & Advance Status
                     </h3>
                     <form action="{{ route('tracking.store', $shipment->id) }}" method="POST" class="space-y-3.5">
@@ -229,8 +227,7 @@
 
                 <!-- Action Form 2: Report Exception -->
                 <div class="bg-rose-50/60 p-5 rounded-2xl border border-rose-200 shadow-sm">
-                    <h3 class="text-sm font-bold text-rose-900 mb-3 flex items-center gap-2">
-                        <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    <h3 class="text-sm font-bold text-rose-900 mb-3">
                         Report Shipment Exception
                     </h3>
                     <form action="{{ route('exceptions.store', $shipment->id) }}" method="POST" class="space-y-3.5">
@@ -294,8 +291,7 @@
                                 </div>
                                 <p class="text-xs text-slate-600 mb-1 leading-relaxed">{{ $event->description }}</p>
                                 @if($event->location)
-                                    <span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded inline-flex items-center gap-1">
-                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    <span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded inline-block">
                                         {{ $event->location->name }} ({{ $event->location->city }})
                                     </span>
                                 @endif

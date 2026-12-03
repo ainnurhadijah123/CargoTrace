@@ -51,7 +51,7 @@
         <div class="flex items-center gap-4">
             <span class="text-xs font-semibold text-teal-100 hidden sm:inline">Petugas: {{ auth()->user()->name }}</span>
             <a href="{{ route('track.index') }}" target="_blank" class="text-xs font-bold text-teal-100 hover:text-white underline">
-                Portal Pelacakan Publik &nearr;
+                Portal Pelacakan Publik
             </a>
             <form action="{{ route('logout') }}" method="POST" class="inline m-0">
                 @csrf
@@ -70,66 +70,43 @@
                 <h1 class="text-2xl md:text-3xl font-black text-slate-800 tracking-tight">Panel Operasional Pengiriman (Dispatch)</h1>
                 <p class="text-xs md:text-sm text-slate-500 mt-1">Pantau pergerakan armada, catat checkpoint perjalanan, dan tangani kendala kargo secara deterministik.</p>
             </div>
-            <a href="{{ route('operator.shipments.create') }}" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center gap-2 self-start sm:self-auto">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            <a href="{{ route('operator.shipments.create') }}" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-xl shadow-sm transition self-start sm:self-auto">
                 Buat Pengiriman Baru
             </a>
         </div>
 
         <!-- Alert Sukses / Error -->
         @if(session('success'))
-            <div class="mb-6 p-4 bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold rounded-xl flex items-center gap-2">
-                <svg class="w-4 h-4 text-teal-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <div class="mb-6 p-4 bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold rounded-xl">
                 {{ session('success') }}
             </div>
         @endif
         @if(session('error'))
-            <div class="mb-6 p-4 bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold rounded-xl flex items-center gap-2">
-                <svg class="w-4 h-4 text-rose-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            <div class="mb-6 p-4 bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold rounded-xl">
                 {{ session('error') }}
             </div>
         @endif
 
         <!-- Operational KPI Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3.5">
-                <div class="p-3 bg-teal-50 text-teal-700 rounded-xl">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-                </div>
-                <div>
-                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Total Operasional</span>
-                    <span class="text-2xl font-black text-slate-800">{{ $totalOperational ?? 0 }}</span>
-                </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Total Operasional</span>
+                <span class="text-2xl font-black text-slate-800">{{ $totalOperational ?? 0 }}</span>
             </div>
 
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3.5">
-                <div class="p-3 bg-indigo-50 text-indigo-700 rounded-xl">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                </div>
-                <div>
-                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">In Transit</span>
-                    <span class="text-2xl font-black text-indigo-700">{{ $inTransit ?? 0 }}</span>
-                </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">In Transit</span>
+                <span class="text-2xl font-black text-indigo-700">{{ $inTransit ?? 0 }}</span>
             </div>
 
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3.5">
-                <div class="p-3 bg-amber-50 text-amber-700 rounded-xl">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                </div>
-                <div>
-                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Terlambat (Delayed)</span>
-                    <span class="text-2xl font-black text-amber-700">{{ $delayed ?? 0 }}</span>
-                </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Terlambat (Delayed)</span>
+                <span class="text-2xl font-black text-amber-700">{{ $delayed ?? 0 }}</span>
             </div>
 
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3.5">
-                <div class="p-3 bg-rose-50 text-rose-700 rounded-xl">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                </div>
-                <div>
-                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Open Exceptions</span>
-                    <span class="text-2xl font-black text-rose-700">{{ $openExceptions ?? 0 }}</span>
-                </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Open Exceptions</span>
+                <span class="text-2xl font-black text-rose-700">{{ $openExceptions ?? 0 }}</span>
             </div>
         </div>
 
@@ -254,7 +231,7 @@
                                             Detail, Peta & Event
                                         </a>
                                         <a href="{{ route('operator.shipments.edit', $shipment->shipment_number) }}" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition border border-slate-200">
-                                            Status &rarr;
+                                            Status
                                         </a>
                                     </div>
                                 </td>

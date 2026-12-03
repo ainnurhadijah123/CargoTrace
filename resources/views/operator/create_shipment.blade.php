@@ -51,12 +51,11 @@
             <span class="text-xs font-bold bg-white/15 text-teal-100 border border-white/20 px-2.5 py-1 rounded-lg uppercase tracking-wider backdrop-blur">Logistics Operator</span>
         </div>
         <div class="flex items-center gap-4">
-            <a href="{{ route('operator.dashboard') }}" class="text-xs font-bold text-teal-100 hover:text-white transition flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg border border-white/20">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            <a href="{{ route('operator.dashboard') }}" class="text-xs font-bold text-teal-100 hover:text-white transition bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg border border-white/20">
                 <span>Kembali ke Dashboard</span>
             </a>
             <a href="{{ route('track.index') }}" target="_blank" class="text-xs font-bold text-teal-100 hover:text-white underline hidden sm:inline">
-                Portal Pelacakan Publik &nearr;
+                Portal Pelacakan Publik
             </a>
             <form action="{{ route('logout') }}" method="POST" class="inline m-0">
                 @csrf
@@ -80,8 +79,7 @@
                 <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Buat Pengiriman Baru</h1>
                 <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Input data manifest kargo, tentukan rute pelayaran/penerbangan pada peta interaktif, dan jadwalkan armada.</p>
             </div>
-            <a href="{{ route('operator.dashboard') }}" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl transition flex items-center gap-1.5 self-start sm:self-auto">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            <a href="{{ route('operator.dashboard') }}" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl transition self-start sm:self-auto">
                 <span>Batal</span>
             </a>
         </div>
@@ -138,15 +136,13 @@
                         <!-- Peta Interaktif Leaflet -->
                         <div class="mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-200">
                             <div class="flex items-center justify-between mb-2">
-                                <label class="text-xs font-bold text-slate-700 uppercase font-mono tracking-wider flex items-center gap-2">
-                                    <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
+                                <label class="text-xs font-bold text-slate-700 uppercase font-mono tracking-wider">
                                     <span>Peta Koridor Global (Klik Pin untuk Memilih)</span>
                                 </label>
                                 <span class="text-[11px] font-mono font-bold text-teal-700 bg-teal-100 px-2 py-0.5 rounded-full">Interactive Leaflet OSM</span>
                             </div>
                             <div id="route-map" class="w-full shadow-sm border border-slate-300"></div>
-                            <p class="mt-2.5 text-xs text-slate-500 flex items-center gap-1.5">
-                                <svg class="w-4 h-4 text-teal-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <p class="mt-2.5 text-xs text-slate-500">
                                 <span>Klik pin pelabuhan di peta, lalu pilih tombol <strong>"Jadikan Asal"</strong> atau <strong>"Jadikan Tujuan"</strong> untuk menggambar jalur otomatis.</span>
                             </p>
                         </div>
@@ -259,8 +255,7 @@
                     <a href="{{ route('operator.dashboard') }}" class="px-5 py-2.5 bg-white hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold border border-slate-300 transition shadow-sm">
                         Batal & Kembali
                     </a>
-                    <button type="submit" class="px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold transition shadow-md shadow-teal-600/20 flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    <button type="submit" class="px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold transition shadow-md shadow-teal-600/20">
                         <span>Buat Resi Pengiriman Baru</span>
                     </button>
                 </div>

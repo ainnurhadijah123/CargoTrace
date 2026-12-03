@@ -50,8 +50,8 @@
         </div>
         <div class="flex items-center gap-4">
             <span class="text-xs font-semibold text-teal-100 hidden sm:inline">Petugas: {{ auth()->user()->name }}</span>
-            <a href="{{ route('operator.shipments.show', $shipment->shipment_number) }}" class="text-xs font-bold text-teal-100 hover:text-white transition flex items-center gap-1">
-                &larr; Detail Resi
+            <a href="{{ route('operator.shipments.show', $shipment->shipment_number) }}" class="text-xs font-bold text-teal-100 hover:text-white transition">
+                Detail Resi
             </a>
             <form action="{{ route('logout') }}" method="POST" class="inline m-0">
                 @csrf
@@ -79,8 +79,7 @@
                     <h1 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">Pembaruan Status Pengiriman</h1>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1">Rekam checkpoint perjalanan logistik dan transisi status pengiriman secara deterministik.</p>
                 </div>
-                <a href="{{ route('operator.shipments.show', $shipment->shipment_number) }}" class="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl shadow-xs transition flex items-center gap-1.5 self-start sm:self-auto">
-                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                <a href="{{ route('operator.shipments.show', $shipment->shipment_number) }}" class="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl shadow-xs transition self-start sm:self-auto">
                     <span>Kembali ke Detail</span>
                 </a>
             </div>
@@ -88,15 +87,13 @@
 
         <!-- Alert Notifications -->
         @if(session('error'))
-            <div class="mb-6 p-4 bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold rounded-2xl flex items-center gap-3 shadow-xs">
-                <svg class="w-5 h-5 text-rose-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <div class="mb-6 p-4 bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold rounded-2xl shadow-xs">
                 <span>{{ session('error') }}</span>
             </div>
         @endif
 
         @if($errors->any())
-            <div class="mb-6 p-4 bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold rounded-2xl flex items-center gap-3 shadow-xs">
-                <svg class="w-5 h-5 text-rose-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <div class="mb-6 p-4 bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold rounded-2xl shadow-xs">
                 <span>{{ $errors->first() }}</span>
             </div>
         @endif
@@ -125,7 +122,6 @@
                     
                     <!-- Atas Nama Pelanggan (Customer Name Prominent) -->
                     <div class="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-teal-50 border border-teal-200/90 text-xs font-bold text-teal-900">
-                        <svg class="w-4 h-4 text-teal-700 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                         <span>Atas Nama: <strong class="text-teal-950 font-extrabold">{{ $shipment->customer?->name ?? 'Direct Consignee' }}</strong></span>
                         @if($shipment->customer?->email)
                             <span class="text-teal-600 font-normal">({{ $shipment->customer->email }})</span>
@@ -162,14 +158,9 @@
 
         <!-- Form Update Status & Checkpoint -->
         <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
-            <div class="flex items-center gap-2.5 mb-6 pb-4 border-b border-slate-100">
-                <div class="p-2 rounded-xl bg-teal-50 text-teal-700">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-                </div>
-                <div>
-                    <h3 class="text-base font-bold text-slate-900">Form Pembaruan Checkpoint & Status</h3>
-                    <p class="text-xs text-slate-500">Pilih status transisi logistik yang valid dan rekam lokasi checkpoint perjalanan.</p>
-                </div>
+            <div class="mb-6 pb-4 border-b border-slate-100">
+                <h3 class="text-base font-bold text-slate-900">Form Pembaruan Checkpoint & Status</h3>
+                <p class="text-xs text-slate-500">Pilih status transisi logistik yang valid dan rekam lokasi checkpoint perjalanan.</p>
             </div>
 
             <form action="{{ route('operator.shipments.update', $shipment->shipment_number) }}" method="POST" class="space-y-6">
@@ -195,24 +186,18 @@
                     </label>
 
                     @if(count($allowedStatuses) > 0)
-                        <div class="relative">
-                            <select name="status" id="status" required
-                                class="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-slate-200 focus:border-teal-600 focus:ring-4 focus:ring-teal-600/10 rounded-2xl px-4 py-3 text-slate-800 text-sm font-semibold transition focus:outline-none appearance-none cursor-pointer">
-                                <option value="" disabled selected>-- Pilih Status Transisi Berikutnya --</option>
-                                @foreach($allowedStatuses as $statusOption)
-                                    <option value="{{ $statusOption }}" {{ old('status') === $statusOption ? 'selected' : '' }}>
-                                        {{ $statusLabels[$statusOption] ?? $statusOption }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                        </div>
+                        <select name="status" id="status" required
+                            class="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-slate-200 focus:border-teal-600 focus:ring-4 focus:ring-teal-600/10 rounded-2xl px-4 py-3 text-slate-800 text-sm font-semibold transition focus:outline-none cursor-pointer">
+                            <option value="" disabled selected>-- Pilih Status Transisi Berikutnya --</option>
+                            @foreach($allowedStatuses as $statusOption)
+                                <option value="{{ $statusOption }}" {{ old('status') === $statusOption ? 'selected' : '' }}>
+                                    {{ $statusLabels[$statusOption] ?? $statusOption }}
+                                </option>
+                            @endforeach
+                        </select>
                         <p class="text-xs text-slate-400 mt-1.5">Hanya menampilkan opsi transisi yang sah berdasarkan status terkini (<strong class="text-slate-600">{{ $shipment->status }}</strong>).</p>
                     @else
-                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold flex items-center gap-2">
-                            <svg class="w-4 h-4 text-amber-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
                             <span>Pengiriman ini telah berada pada status terminal (<strong>{{ $shipment->status }}</strong>) dan tidak dapat diubah lagi.</span>
                         </div>
                     @endif
@@ -223,20 +208,15 @@
                     <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 font-mono">
                         Lokasi Checkpoint / Hub Pelabuhan (Opsional)
                     </label>
-                    <div class="relative">
-                        <select name="location_id" id="location_id"
-                            class="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-slate-200 focus:border-teal-600 focus:ring-4 focus:ring-teal-600/10 rounded-2xl px-4 py-3 text-slate-800 text-sm font-medium transition focus:outline-none appearance-none cursor-pointer">
-                            <option value="">-- Pilih Lokasi Checkpoint Saat Ini (Gunakan Titik Saat Ini) --</option>
-                            @foreach($locations as $loc)
-                                <option value="{{ $loc->id }}" {{ old('location_id') == $loc->id ? 'selected' : '' }}>
-                                    {{ $loc->name }} ({{ $loc->city }}, {{ $loc->country }}) - [{{ $loc->code }}]
-                                </option>
-                            @endforeach
-                        </select>
-                        <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                        </div>
-                    </div>
+                    <select name="location_id" id="location_id"
+                        class="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-slate-200 focus:border-teal-600 focus:ring-4 focus:ring-teal-600/10 rounded-2xl px-4 py-3 text-slate-800 text-sm font-medium transition focus:outline-none cursor-pointer">
+                        <option value="">-- Pilih Lokasi Checkpoint Saat Ini (Gunakan Titik Saat Ini) --</option>
+                        @foreach($locations as $loc)
+                            <option value="{{ $loc->id }}" {{ old('location_id') == $loc->id ? 'selected' : '' }}>
+                                {{ $loc->name }} ({{ $loc->city }}, {{ $loc->country }}) - [{{ $loc->code }}]
+                            </option>
+                        @endforeach
+                    </select>
                     <p class="text-xs text-slate-400 mt-1.5">Pilih titik hub pelabuhan atau terminal tempat pemindaian barcode kargo berlangsung.</p>
                 </div>
 
@@ -259,8 +239,7 @@
                     </a>
                     @if(count($allowedStatuses) > 0)
                         <button type="submit"
-                            class="w-full sm:w-auto px-7 py-3 bg-teal-700 hover:bg-teal-800 active:scale-[0.99] text-white font-bold rounded-2xl text-xs transition duration-200 shadow-md shadow-teal-900/15 flex items-center justify-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            class="w-full sm:w-auto px-7 py-3 bg-teal-700 hover:bg-teal-800 active:scale-[0.99] text-white font-bold rounded-2xl text-xs transition duration-200 shadow-md shadow-teal-900/15">
                             <span>Simpan & Rekam Checkpoint</span>
                         </button>
                     @endif

@@ -39,8 +39,7 @@
         
         <!-- Back to Tracking Portal Button -->
         <div class="mb-4">
-            <a href="{{ route('track.index') }}" class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-[#0b1723] bg-white/70 hover:bg-white px-4 py-2 rounded-full border border-white/90 shadow-sm backdrop-blur transition duration-200">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            <a href="{{ route('track.index') }}" class="inline-flex items-center text-xs font-bold text-slate-600 hover:text-[#0b1723] bg-white/70 hover:bg-white px-4 py-2 rounded-full border border-white/90 shadow-sm backdrop-blur transition duration-200">
                 <span>Portal Pelacakan</span>
             </a>
         </div>
@@ -50,15 +49,11 @@
             
             <!-- Brand & Header -->
             <div class="text-center mb-7">
-                <div class="inline-flex items-center gap-2.5 mb-2">
-                    <span class="p-2 rounded-xl bg-[#0c1a24] text-white shadow-md">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-                    </span>
+                <div class="inline-flex items-center mb-2">
                     <span class="text-2xl sm:text-3xl font-black text-[#0b1723] tracking-tight">GoTrace<span class="text-[#2c566e]">.</span></span>
                 </div>
                 <p class="text-xs font-medium text-slate-500">Global Logistics Visibility & Telemetry Management</p>
-                <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 border border-white/90 text-[10px] font-mono font-bold text-[#1e3c4f] shadow-sm">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#2a6d85] animate-ping"></span>
+                <div class="mt-3 inline-flex items-center px-3 py-1 rounded-full bg-white/70 border border-white/90 text-[10px] font-mono font-bold text-[#1e3c4f] shadow-sm">
                     <span>SECURE ACCESS GATEWAY</span>
                 </div>
             </div>
@@ -70,9 +65,8 @@
             <!-- Protected Cargo Security Alert -->
             @if($intendedResi || session('warning'))
                 <div class="mb-5 p-4 rounded-2xl bg-amber-50/90 border border-amber-200 text-amber-900 text-xs shadow-sm">
-                    <div class="flex items-center gap-2 font-bold text-amber-950 mb-1">
-                        <svg class="w-4 h-4 text-amber-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                        <span>Akses Kargo Terlindungi @if($intendedResi)• <span class="font-mono font-black text-amber-950">{{ $intendedResi }}</span>@endif</span>
+                    <div class="font-bold text-amber-950 mb-1">
+                        <span>Akses Kargo Terlindungi @if($intendedResi)- <span class="font-mono font-black text-amber-950">{{ $intendedResi }}</span>@endif</span>
                     </div>
                     <p class="text-amber-800 leading-relaxed">
                         {{ session('warning') ?? 'Rincian kargo ini bersifat privat. Silakan masuk sebagai pemilik pesanan terkait atau staf logistik untuk melihat status dan spesifikasi pengiriman.' }}
@@ -82,8 +76,7 @@
 
             <!-- Error Notification -->
             @if($errors->any())
-                <div class="mb-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2.5 shadow-sm">
-                    <svg class="w-4 h-4 flex-shrink-0 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                <div class="mb-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium shadow-sm">
                     <span>{{ $errors->first() }}</span>
                 </div>
             @endif
@@ -96,13 +89,8 @@
                 @endif
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 font-mono">Alamat Email</label>
-                    <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path></svg>
-                        </div>
-                        <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus placeholder="nama@gotrace.com"
-                            class="w-full pl-10 pr-4 py-3 bg-[#f0f5f9] hover:bg-[#e8f0f6] focus:bg-white border border-slate-200 focus:border-[#2c566e] focus:ring-4 focus:ring-[#2c566e]/10 rounded-2xl text-slate-800 text-sm font-medium transition placeholder:text-slate-400 focus:outline-none">
-                    </div>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus placeholder="nama@gotrace.com"
+                        class="w-full px-4 py-3 bg-[#f0f5f9] hover:bg-[#e8f0f6] focus:bg-white border border-slate-200 focus:border-[#2c566e] focus:ring-4 focus:ring-[#2c566e]/10 rounded-2xl text-slate-800 text-sm font-medium transition placeholder:text-slate-400 focus:outline-none">
                 </div>
 
                 <div>
@@ -110,22 +98,18 @@
                         <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider font-mono">Kata Sandi</label>
                     </div>
                     <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                        </div>
                         <input type="password" id="password" name="password" required placeholder="••••••••"
-                            class="w-full pl-10 pr-10 py-3 bg-[#f0f5f9] hover:bg-[#e8f0f6] focus:bg-white border border-slate-200 focus:border-[#2c566e] focus:ring-4 focus:ring-[#2c566e]/10 rounded-2xl text-slate-800 text-sm font-medium transition placeholder:text-slate-400 focus:outline-none">
-                        <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none">
-                            <svg id="eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            class="w-full pl-4 pr-16 py-3 bg-[#f0f5f9] hover:bg-[#e8f0f6] focus:bg-white border border-slate-200 focus:border-[#2c566e] focus:ring-4 focus:ring-[#2c566e]/10 rounded-2xl text-slate-800 text-sm font-medium transition placeholder:text-slate-400 focus:outline-none">
+                        <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-4 flex items-center text-[11px] font-bold text-slate-500 hover:text-slate-800 focus:outline-none">
+                            <span id="eye-text">Lihat</span>
                         </button>
                     </div>
                 </div>
 
                 <div class="pt-2">
                     <button type="submit" 
-                        class="w-full py-3.5 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] font-bold rounded-2xl text-white transition duration-200 shadow-lg shadow-slate-900/15 flex items-center justify-center gap-2 text-sm">
+                        class="w-full py-3.5 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] font-bold rounded-2xl text-white transition duration-200 shadow-lg shadow-slate-900/15 text-sm">
                         <span>Masuk ke Akun</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </button>
                 </div>
             </form>
@@ -141,13 +125,13 @@
     <script>
         function togglePassword() {
             const pwd = document.getElementById('password');
-            const icon = document.getElementById('eye-icon');
+            const label = document.getElementById('eye-text');
             if (pwd.type === 'password') {
                 pwd.type = 'text';
-                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"></path>';
+                label.textContent = 'Tutup';
             } else {
                 pwd.type = 'password';
-                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>';
+                label.textContent = 'Lihat';
             }
         }
     </script>

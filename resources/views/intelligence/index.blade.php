@@ -54,21 +54,16 @@
     <nav class="bg-[#eaf1f6]/75 backdrop-blur-md text-slate-800 sticky top-0 z-50 border-b border-white/70 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <a href="{{ route('track.index') }}" class="text-xl sm:text-2xl font-black text-[#0b1723] tracking-tight flex items-center gap-2.5 group">
-                    <span class="p-1.5 rounded-xl bg-[#0c1a24] text-white shadow-md group-hover:scale-105 transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-                    </span>
+                <a href="{{ route('track.index') }}" class="text-xl sm:text-2xl font-black text-[#0b1723] tracking-tight flex items-center group">
                     <span>GoTrace<span class="text-[#2c566e]">.</span></span>
                 </a>
-                <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold rounded-full bg-white/70 text-[#1e3c4f] border border-white/90 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-[#2a6d85] animate-pulse"></span>
+                <span class="hidden sm:inline-flex items-center px-3 py-1 text-[11px] font-bold rounded-full bg-white/70 text-[#1e3c4f] border border-white/90 shadow-sm">
                     Trade Intelligence Portal
                 </span>
             </div>
 
             <div class="flex items-center gap-2 sm:gap-4">
-                <a href="{{ route('track.index') }}" class="text-xs font-bold text-[#1e3c4f] hover:text-[#0b1723] px-3 py-2 rounded-xl bg-white/60 hover:bg-white border border-white/80 transition flex items-center gap-1 shadow-xs">
-                    <svg class="w-4 h-4 text-[#2c566e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <a href="{{ route('track.index') }}" class="text-xs font-bold text-[#1e3c4f] hover:text-[#0b1723] px-3 py-2 rounded-xl bg-white/60 hover:bg-white border border-white/80 transition shadow-xs">
                     <span>Pelacakan Kargo</span>
                 </a>
 
@@ -81,9 +76,8 @@
                             default => route('customer.dashboard'),
                         };
                     @endphp
-                    <a href="{{ $dashRoute }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-4 py-2 rounded-full transition flex items-center gap-1.5">
+                    <a href="{{ $dashRoute }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-4 py-2 rounded-full transition">
                         <span>Dashboard ({{ $userRole }})</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </a>
                 @else
                     <a href="{{ route('login') }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-4 py-2 rounded-full transition">
@@ -99,8 +93,7 @@
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                 <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-3 border border-indigo-400/20">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <div class="inline-flex items-center px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-3 border border-indigo-400/20">
                         Global Maritime & Supply Chain Intelligence
                     </div>
                     <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white">
@@ -133,16 +126,13 @@
 
             <!-- Tab Switcher Bar -->
             <div class="mt-8 flex flex-wrap gap-2 p-1.5 bg-slate-900/70 backdrop-blur-md rounded-2xl border border-slate-700/60 max-w-fit">
-                <button type="button" onclick="switchTab('rates')" id="tab-rates-btn" class="tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2">
-                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <button type="button" onclick="switchTab('rates')" id="tab-rates-btn" class="tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
                     <span>Nilai Tukar Mata Uang</span>
                 </button>
-                <button type="button" onclick="switchTab('countries')" id="tab-countries-btn" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition flex items-center gap-2">
-                    <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <button type="button" onclick="switchTab('countries')" id="tab-countries-btn" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
                     <span>Informasi Negara & Pelabuhan</span>
                 </button>
-                <button type="button" onclick="switchTab('news')" id="tab-news-btn" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition flex items-center gap-2">
-                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                <button type="button" onclick="switchTab('news')" id="tab-news-btn" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
                     <span>Berita Maritim Internasional</span>
                 </button>
             </div>
@@ -159,21 +149,16 @@
             
             <!-- Quick Alert for FX Status -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div class="flex items-center gap-3">
-                    <span class="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-                    </span>
-                    <div>
-                        <h2 class="text-sm font-bold text-slate-900">Live Forex Exchange Feed (Base Currency: USD)</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">
-                            Status: <span class="font-bold text-emerald-600">{{ $ratesData['is_live'] ? 'Terkoneksi API Global' : 'Fallback Cadangan' }}</span> &bull; 
-                            Pembaruan Terakhir: <span class="font-mono text-slate-700">{{ $ratesData['last_updated'] }}</span>
-                        </p>
-                    </div>
+                <div>
+                    <h2 class="text-sm font-bold text-slate-900">Live Forex Exchange Feed (Base Currency: USD)</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Status: <span class="font-bold text-emerald-600">{{ $ratesData['is_live'] ? 'Terkoneksi API Global' : 'Fallback Cadangan' }}</span> &bull; 
+                        Pembaruan Terakhir: <span class="font-mono text-slate-700">{{ $ratesData['last_updated'] }}</span>
+                    </p>
                 </div>
                 <div class="text-right">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-mono font-bold">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 1 USD = Rp {{ number_format($ratesData['rates']['IDR'] ?? 15950, 0, ',', '.') }}
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-mono font-bold">
+                        1 USD = Rp {{ number_format($ratesData['rates']['IDR'] ?? 15950, 0, ',', '.') }}
                     </span>
                 </div>
             </div>
@@ -185,12 +170,7 @@
                 <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
-                            <div class="flex items-center gap-2">
-                                <span class="p-2 rounded-lg bg-indigo-50 text-indigo-600">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-                                </span>
-                                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Kalkulator Konversi Valuta Asing</h3>
-                            </div>
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Kalkulator Konversi Valuta Asing</h3>
                             <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">Instan</span>
                         </div>
 
@@ -313,10 +293,7 @@
                     <p class="text-xs text-slate-500 mt-0.5">Informasi demografi, mata uang, pelabuhan utama, dan koridor perdagangan lintas benua.</p>
                 </div>
                 <div class="w-full sm:w-72">
-                    <div class="relative">
-                        <input type="text" id="country-search-input" placeholder="Cari negara, pelabuhan, atau mata uang..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50/50">
-                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    </div>
+                    <input type="text" id="country-search-input" placeholder="Cari negara, pelabuhan, atau mata uang..." class="w-full px-4 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50/50">
                 </div>
             </div>
 
@@ -363,8 +340,7 @@
 
                             <!-- Major Seaports -->
                             <div class="mb-3">
-                                <div class="text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                                    <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                                <div class="text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                                     <span>Pelabuhan Internasional Utama</span>
                                 </div>
                                 <div class="flex flex-wrap gap-1.5">
@@ -434,10 +410,7 @@
 
                         <!-- Footer / Source -->
                         <div class="p-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between text-xs">
-                            <div class="flex items-center gap-1.5 text-slate-500 font-semibold">
-                                <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
-                                <span>{{ $item['source'] }}</span>
-                            </div>
+                            <span class="text-slate-500 font-semibold">{{ $item['source'] }}</span>
                             <span class="text-[11px] font-mono text-slate-400">
                                 {{ $item['published_at'] }}
                             </span>

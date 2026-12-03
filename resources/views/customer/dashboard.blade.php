@@ -58,22 +58,19 @@
                 <span class="text-xs font-semibold text-sky-100 hidden sm:inline">{{ auth()->user()->name }}</span>
             </div>
 
-            <a href="{{ route('intelligence.index') }}" target="_blank" class="text-xs font-semibold text-sky-100 hover:text-white transition flex items-center gap-1 py-1.5 px-3 rounded-xl hover:bg-white/10">
+            <a href="{{ route('intelligence.index') }}" target="_blank" class="text-xs font-semibold text-sky-100 hover:text-white transition py-1.5 px-3 rounded-xl hover:bg-white/10">
                 <span class="hidden md:inline">Global Intelligence</span>
                 <span class="md:hidden">Info</span>
-                <span class="text-sky-300">&nearr;</span>
             </a>
 
-            <a href="{{ route('track.index') }}" target="_blank" class="text-xs font-semibold text-sky-100 hover:text-white transition flex items-center gap-1 py-1.5 px-3 rounded-xl hover:bg-white/10">
+            <a href="{{ route('track.index') }}" target="_blank" class="text-xs font-semibold text-sky-100 hover:text-white transition py-1.5 px-3 rounded-xl hover:bg-white/10">
                 <span class="hidden md:inline">Lacak Resi Publik</span>
                 <span class="md:hidden">Publik</span>
-                <span class="text-sky-300">&nearr;</span>
             </a>
 
             <form action="{{ route('logout') }}" method="POST" class="inline m-0">
                 @csrf
-                <button type="submit" class="bg-rose-600/80 hover:bg-rose-600 border border-white/15 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                <button type="submit" class="bg-rose-600/80 hover:bg-rose-600 border border-white/15 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-sm">
                     <span>Logout</span>
                 </button>
             </form>
@@ -98,52 +95,31 @@
 
         <!-- Alert Session -->
         @if(session('success'))
-            <div class="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold rounded-xl flex items-center gap-2">
-                <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <div class="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold rounded-xl">
                 {{ session('success') }}
             </div>
         @endif
 
         <!-- Customer Summary Stats -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            <div class="bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3.5">
-                <div class="p-3 bg-indigo-50 text-indigo-700 rounded-xl">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-                </div>
-                <div>
-                    <span class="text-[10px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Total Kiriman</span>
-                    <span class="text-xl md:text-2xl font-black text-slate-800">{{ $totalMyShipments ?? 0 }}</span>
-                </div>
+            <div class="bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-[10px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Total Kiriman</span>
+                <span class="text-xl md:text-2xl font-black text-slate-800">{{ $totalMyShipments ?? 0 }}</span>
             </div>
 
-            <div class="bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3.5">
-                <div class="p-3 bg-teal-50 text-teal-700 rounded-xl">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                </div>
-                <div>
-                    <span class="text-[10px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Dalam Transit</span>
-                    <span class="text-xl md:text-2xl font-black text-teal-700">{{ $myInTransit ?? 0 }}</span>
-                </div>
+            <div class="bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-[10px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Dalam Transit</span>
+                <span class="text-xl md:text-2xl font-black text-teal-700">{{ $myInTransit ?? 0 }}</span>
             </div>
 
-            <div class="bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3.5">
-                <div class="p-3 bg-emerald-50 text-emerald-700 rounded-xl">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                </div>
-                <div>
-                    <span class="text-[10px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Terkirim</span>
-                    <span class="text-xl md:text-2xl font-black text-emerald-700">{{ $myDelivered ?? 0 }}</span>
-                </div>
+            <div class="bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-[10px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Terkirim</span>
+                <span class="text-xl md:text-2xl font-black text-emerald-700">{{ $myDelivered ?? 0 }}</span>
             </div>
 
-            <div class="bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3.5">
-                <div class="p-3 bg-amber-50 text-amber-700 rounded-xl">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                </div>
-                <div>
-                    <span class="text-[10px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Perlu Perhatian</span>
-                    <span class="text-xl md:text-2xl font-black text-amber-700">{{ $myDelayedOrException ?? 0 }}</span>
-                </div>
+            <div class="bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-[10px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Perlu Perhatian</span>
+                <span class="text-xl md:text-2xl font-black text-amber-700">{{ $myDelayedOrException ?? 0 }}</span>
             </div>
         </div>
 
@@ -199,10 +175,7 @@
             <form action="{{ route('customer.dashboard') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
                 <div class="relative flex-grow">
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari berdasarkan nomor resi (cth: CT-20261118-SEAEUR) atau nama kargo..." 
-                        class="w-full text-xs pl-9 pr-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                    </svg>
+                        class="w-full text-xs px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 focus:outline-none">
                 </div>
                 <select name="status" class="text-xs px-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white">
                     <option value="">Semua Status</option>
@@ -282,10 +255,10 @@
 
                     <div class="flex items-center gap-2 mt-2">
                         <a href="{{ route('customer.shipments.show', $shipment->shipment_number) }}" class="flex-1 text-center bg-sky-50/80 hover:bg-sky-600 text-sky-700 hover:text-white font-bold py-2.5 rounded-xl transition text-xs border border-sky-200">
-                            Lihat Peta Rute & Timeline &rarr;
+                            Lihat Peta Rute & Timeline
                         </a>
-                        <a href="{{ route('shipments.print', $shipment->shipment_number) }}" target="_blank" class="p-2.5 bg-white/70 hover:bg-sky-50 text-slate-600 hover:text-sky-700 rounded-xl transition border border-white/90 shadow-sm" title="Cetak Struk / Resi Pengiriman">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <a href="{{ route('shipments.print', $shipment->shipment_number) }}" target="_blank" class="px-3.5 py-2.5 bg-white/70 hover:bg-sky-50 text-slate-600 hover:text-sky-700 rounded-xl transition border border-white/90 shadow-sm text-xs font-bold" title="Cetak Struk / Resi Pengiriman">
+                            Cetak
                         </a>
                     </div>
                 </div>

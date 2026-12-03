@@ -116,18 +116,16 @@
             </a>
             
             <!-- Mobile Close Button -->
-            <button type="button" onclick="closeMobileSidebar()" class="md:hidden p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10 focus:outline-none" title="Tutup Menu">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            <button type="button" onclick="closeMobileSidebar()" class="md:hidden px-2.5 py-1 rounded-lg text-xs font-bold text-white/80 hover:text-white bg-white/10 hover:bg-white/20 focus:outline-none" title="Tutup Menu">
+                Tutup
             </button>
         </div>
 
         <!-- Navigation Links -->
         <nav class="flex-grow p-3 space-y-1 overflow-y-auto overflow-x-hidden">
             <!-- Dashboard Link -->
-            <a href="{{ $dashRoute }}" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('*.dashboard') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="Dashboard">
-                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            <a href="{{ $dashRoute }}" class="nav-item flex items-center px-3.5 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('*.dashboard') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="Dashboard">
                 <span class="nav-label truncate">Dashboard</span>
-                <span class="nav-tooltip hidden fixed md:absolute left-16 md:left-full ml-2 px-2.5 py-1 bg-slate-950 text-white text-[11px] font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none">Dashboard</span>
             </a>
             
             <!-- Operations Group -->
@@ -135,51 +133,37 @@
             <div class="nav-section-divider hidden border-t border-white/10 my-2"></div>
 
             @if($isOperator)
-                <a href="{{ route('operator.shipments.create') }}" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('operator.shipments.create') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="Buat Pengiriman Baru">
-                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                <a href="{{ route('operator.shipments.create') }}" class="nav-item flex items-center px-3.5 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('operator.shipments.create') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="Buat Pengiriman Baru">
                     <span class="nav-label truncate">Buat Pengiriman Baru</span>
-                    <span class="nav-tooltip hidden fixed md:absolute left-16 md:left-full ml-2 px-2.5 py-1 bg-slate-950 text-white text-[11px] font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none">Buat Pengiriman</span>
                 </a>
             @else
-                <a href="{{ route('admin.shipments.index') }}" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('admin.shipments.*') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="Shipments">
-                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                <a href="{{ route('admin.shipments.index') }}" class="nav-item flex items-center px-3.5 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('admin.shipments.*') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="Shipments">
                     <span class="nav-label truncate">Shipments</span>
-                    <span class="nav-tooltip hidden fixed md:absolute left-16 md:left-full ml-2 px-2.5 py-1 bg-slate-950 text-white text-[11px] font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none">Shipments</span>
                 </a>
-                <a href="{{ route('admin.audit_logs.index') }}" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('admin.audit_logs.*') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="Audit Trail">
-                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <a href="{{ route('admin.audit_logs.index') }}" class="nav-item flex items-center px-3.5 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('admin.audit_logs.*') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="Audit Trail">
                     <span class="nav-label truncate">Audit Trail</span>
-                    <span class="nav-tooltip hidden fixed md:absolute left-16 md:left-full ml-2 px-2.5 py-1 bg-slate-950 text-white text-[11px] font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none">Audit Trail</span>
                 </a>
 
                 <!-- Master Data Group -->
                 <div class="nav-section-title pt-3 pb-1.5 px-3 text-[10px] font-bold text-white/45 uppercase tracking-wider">Master Data</div>
                 <div class="nav-section-divider hidden border-t border-white/10 my-2"></div>
 
-                <a href="{{ route('admin.carriers.index') }}" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('admin.carriers.*') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="Carriers">
-                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                <a href="{{ route('admin.carriers.index') }}" class="nav-item flex items-center px-3.5 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('admin.carriers.*') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="Carriers">
                     <span class="nav-label truncate">Carriers</span>
-                    <span class="nav-tooltip hidden fixed md:absolute left-16 md:left-full ml-2 px-2.5 py-1 bg-slate-950 text-white text-[11px] font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none">Carriers</span>
                 </a>
-                <a href="{{ route('admin.locations.index') }}" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('admin.locations.*') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="Locations & Hubs">
-                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
+                <a href="{{ route('admin.locations.index') }}" class="nav-item flex items-center px-3.5 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('admin.locations.*') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="Locations & Hubs">
                     <span class="nav-label truncate">Locations & Hubs</span>
-                    <span class="nav-tooltip hidden fixed md:absolute left-16 md:left-full ml-2 px-2.5 py-1 bg-slate-950 text-white text-[11px] font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none">Locations</span>
                 </a>
-                <a href="{{ route('admin.users.index') }}" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('admin.users.*') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="User Accounts">
-                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                <a href="{{ route('admin.users.index') }}" class="nav-item flex items-center px-3.5 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('admin.users.*') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="User Accounts">
                     <span class="nav-label truncate">User Accounts</span>
-                    <span class="nav-tooltip hidden fixed md:absolute left-16 md:left-full ml-2 px-2.5 py-1 bg-slate-950 text-white text-[11px] font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none">User Accounts</span>
                 </a>
 
                 <!-- Developer & API Group -->
                 <div class="nav-section-title pt-3 pb-1.5 px-3 text-[10px] font-bold text-white/45 uppercase tracking-wider">Developer & API</div>
                 <div class="nav-section-divider hidden border-t border-white/10 my-2"></div>
 
-                <a href="{{ route('api.docs') }}" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('api.docs*') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="REST API Docs">
-                    <svg class="w-5 h-5 text-emerald-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                <a href="{{ route('api.docs') }}" class="nav-item flex items-center px-3.5 py-2.5 rounded-xl font-bold text-xs {{ request()->routeIs('api.docs*') ? $activeNavClass : 'hover:bg-white/10 text-white/80' }} transition relative group" title="REST API Docs">
                     <span class="nav-label truncate">REST API Docs</span>
-                    <span class="nav-tooltip hidden fixed md:absolute left-16 md:left-full ml-2 px-2.5 py-1 bg-slate-950 text-white text-[11px] font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none">REST API Docs</span>
                 </a>
             @endif
 
@@ -187,16 +171,12 @@
             <div class="nav-section-title pt-3 pb-1.5 px-3 text-[10px] font-bold text-white/45 uppercase tracking-wider">Public View</div>
             <div class="nav-section-divider hidden border-t border-white/10 my-2"></div>
 
-            <a href="{{ route('intelligence.index') }}" target="_blank" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs hover:bg-white/10 text-white/75 hover:text-white transition relative group" title="Global Trade Intelligence">
-                <svg class="w-5 h-5 flex-shrink-0 text-{{ $accentColor }}-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <span class="nav-label truncate">Global Intelligence &nearr;</span>
-                <span class="nav-tooltip hidden fixed md:absolute left-16 md:left-full ml-2 px-2.5 py-1 bg-slate-950 text-white text-[11px] font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none">Trade Intelligence</span>
+            <a href="{{ route('intelligence.index') }}" target="_blank" class="nav-item flex items-center px-3.5 py-2.5 rounded-xl font-bold text-xs hover:bg-white/10 text-white/75 hover:text-white transition relative group" title="Global Trade Intelligence">
+                <span class="nav-label truncate">Global Intelligence</span>
             </a>
 
-            <a href="{{ route('track.index') }}" target="_blank" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs hover:bg-white/10 text-white/75 hover:text-white transition relative group" title="Live Tracking Portal">
-                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                <span class="nav-label truncate">Portal Pelacakan &nearr;</span>
-                <span class="nav-tooltip hidden fixed md:absolute left-16 md:left-full ml-2 px-2.5 py-1 bg-slate-950 text-white text-[11px] font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none">Portal Publik</span>
+            <a href="{{ route('track.index') }}" target="_blank" class="nav-item flex items-center px-3.5 py-2.5 rounded-xl font-bold text-xs hover:bg-white/10 text-white/75 hover:text-white transition relative group" title="Live Tracking Portal">
+                <span class="nav-label truncate">Portal Pelacakan</span>
             </a>
         </nav>
         
@@ -204,10 +184,8 @@
         <div class="p-3 border-t border-white/10">
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="nav-item flex items-center justify-center gap-3 w-full px-3 py-2.5 rounded-xl bg-white/10 hover:bg-rose-600/80 text-white/85 hover:text-white border border-white/10 transition font-bold text-xs group relative" title="Sign Out">
-                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                <button type="submit" class="nav-item flex items-center justify-center w-full px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-rose-600/80 text-white/85 hover:text-white border border-white/10 transition font-bold text-xs group relative" title="Sign Out">
                     <span class="nav-label truncate">Sign Out</span>
-                    <span class="nav-tooltip hidden fixed md:absolute left-16 md:left-full ml-2 px-2.5 py-1 bg-slate-950 text-white text-[11px] font-semibold rounded-lg shadow-xl whitespace-nowrap z-50 pointer-events-none">Sign Out</span>
                 </button>
             </form>
         </div>
@@ -218,11 +196,9 @@
         <!-- Topbar (Frosted Glass) -->
         <header class="bg-white/65 backdrop-blur-xl shadow-sm border-b border-white/80 px-4 sm:px-8 py-3.5 flex justify-between items-center sticky top-0 z-30">
             <div class="flex items-center gap-3 min-w-0">
-                <!-- Sidebar Toggle Button (Desktop: Mini/Expanded, Mobile: Drawer) -->
-                <button id="sidebarToggleBtn" type="button" onclick="toggleSidebar()" class="p-2 -ml-1 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white/70 active:scale-95 focus:outline-none transition" title="Sembunyikan / Buka Sidebar">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
+                <!-- Sidebar Toggle Button (Desktop: Show/Hide, Mobile: Drawer) -->
+                <button id="sidebarToggleBtn" type="button" onclick="toggleSidebar()" class="px-2.5 py-1.5 -ml-1 rounded-xl text-xs font-bold text-slate-700 hover:text-slate-900 bg-white/70 hover:bg-white border border-white/90 active:scale-95 focus:outline-none transition shadow-xs" title="Sembunyikan / Buka Sidebar">
+                    Menu
                 </button>
                 <h2 class="text-base sm:text-lg font-bold text-slate-800 truncate">@yield('header_title', 'GoTrace')</h2>
             </div>
@@ -244,15 +220,13 @@
         <div id="admin-page-content" class="p-4 sm:p-6 md:p-8 flex-grow">
             <!-- Flash Session Alerts -->
             @if(session('success'))
-                <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-                    <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
                     <span>{{ session('success') }}</span>
                 </div>
             @endif
 
             @if(session('error'))
-                <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2">
-                    <svg class="w-4 h-4 text-rose-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold">
                     <span>{{ session('error') }}</span>
                 </div>
             @endif
@@ -291,13 +265,9 @@
 
         function applyMiniSidebar(mini) {
             if (mini) {
-                sidebar.classList.add('sidebar-mini');
-                sidebar.classList.remove('w-64');
-                sidebar.classList.add('w-20');
+                sidebar.classList.add('md:hidden');
             } else {
-                sidebar.classList.remove('sidebar-mini');
-                sidebar.classList.remove('w-20');
-                sidebar.classList.add('w-64');
+                sidebar.classList.remove('md:hidden');
             }
         }
 

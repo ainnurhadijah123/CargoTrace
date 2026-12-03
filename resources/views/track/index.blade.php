@@ -48,21 +48,16 @@
     <nav class="bg-[#eaf1f6]/75 backdrop-blur-md border-b border-white/60 sticky top-0 z-50 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <a href="{{ route('track.index') }}" class="text-2xl font-black text-[#0b1723] tracking-tight flex items-center gap-2.5 group">
-                    <span class="p-1.5 rounded-xl bg-[#0c1a24] text-white shadow-md group-hover:scale-105 transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-                    </span>
+                <a href="{{ route('track.index') }}" class="text-2xl font-black text-[#0b1723] tracking-tight flex items-center group">
                     <span>GoTrace<span class="text-[#2c566e]">.</span></span>
                 </a>
-                <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold rounded-full bg-[#c8dde8] text-[#1e3c4f] border border-white/70 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-[#2a6d85] animate-ping"></span>
+                <span class="hidden md:inline-flex items-center px-3 py-1 text-[11px] font-bold rounded-full bg-[#c8dde8] text-[#1e3c4f] border border-white/70 shadow-sm">
                     LIVE 3D Telemetry
                 </span>
             </div>
             
             <div class="flex items-center gap-3 sm:gap-5">
-                <a href="{{ route('intelligence.index') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1e3c4f] hover:text-[#0b1723] bg-white/70 hover:bg-white px-3 py-1.5 rounded-full border border-white/90 shadow-sm transition">
-                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse"></span>
+                <a href="{{ route('intelligence.index') }}" class="inline-flex items-center text-xs font-bold text-[#1e3c4f] hover:text-[#0b1723] bg-white/70 hover:bg-white px-3 py-1.5 rounded-full border border-white/90 shadow-sm transition">
                     <span>Global Intelligence</span>
                 </a>
                 <a href="#active-routes" class="hidden sm:inline-block text-xs font-bold text-slate-700 hover:text-[#0b1723] transition">
@@ -82,8 +77,7 @@
                         };
                     @endphp
                     @if($userRole === 'ADMIN')
-                        <a href="{{ route('api.docs') }}" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-[#1e3c4f] hover:text-[#0b1723] bg-white/70 hover:bg-white px-3 py-1.5 rounded-full border border-white/90 shadow-sm transition">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <a href="{{ route('api.docs') }}" class="hidden sm:inline-flex items-center text-xs font-bold text-[#1e3c4f] hover:text-[#0b1723] bg-white/70 hover:bg-white px-3 py-1.5 rounded-full border border-white/90 shadow-sm transition">
                             <span>REST API Docs</span>
                         </a>
                     @endif
@@ -91,9 +85,8 @@
                         <span class="hidden lg:inline-block text-xs font-mono font-bold text-slate-500 uppercase">
                             | {{ $userRole }}
                         </span>
-                        <a href="{{ $dashRoute }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-5 py-2.5 rounded-full transition flex items-center gap-1.5">
+                        <a href="{{ $dashRoute }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-5 py-2.5 rounded-full transition">
                             <span>Dashboard</span>
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                         </a>
                     </div>
                 @else
@@ -112,20 +105,17 @@
         @if(session('error') || session('warning') || session('success'))
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 w-full z-20">
                 @if(session('error'))
-                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold flex items-center gap-3 shadow-sm">
-                        <svg class="w-5 h-5 text-rose-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold shadow-sm">
                         <span>{{ session('error') }}</span>
                     </div>
                 @endif
                 @if(session('warning'))
-                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-semibold flex items-center gap-3 shadow-sm">
-                        <svg class="w-5 h-5 text-amber-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-semibold shadow-sm">
                         <span>{{ session('warning') }}</span>
                     </div>
                 @endif
                 @if(session('success'))
-                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold flex items-center gap-3 shadow-sm">
-                        <svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold shadow-sm">
                         <span>{{ session('success') }}</span>
                     </div>
                 @endif
@@ -149,9 +139,8 @@
                     <div class="lg:col-span-5 flex flex-col justify-center space-y-6">
                         
                         <!-- Telemetry Status Tag (Frosted Ice Pill) -->
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/60 border border-white/80 text-xs font-semibold text-[#1e3c4f] w-fit backdrop-blur-md shadow-sm">
-                            <span class="w-2 h-2 rounded-full bg-[#2a6d85]"></span>
-                            <span class="font-mono text-[11px] uppercase tracking-wider font-bold">REAL-TIME GLOBAL TELEMETRY • 8 Trade Lanes</span>
+                        <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/60 border border-white/80 text-xs font-semibold text-[#1e3c4f] w-fit backdrop-blur-md shadow-sm">
+                            <span class="font-mono text-[11px] uppercase tracking-wider font-bold">REAL-TIME GLOBAL TELEMETRY - 8 Trade Lanes</span>
                         </div>
 
                         <!-- Main Bold Headline (Exact Typography from Mockup) -->
@@ -166,22 +155,17 @@
                             <form action="{{ route('track.search') }}" method="POST" class="flex flex-col sm:flex-row gap-2 items-center">
                                 @csrf
                                 <div class="relative flex-grow w-full">
-                                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                                        <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                                    </div>
                                     <input type="text" name="tracking_number" id="tracking_input" value="{{ old('tracking_number') }}" 
                                         placeholder="ENTER RESI : CT-20261118-SEAEUR" required 
-                                        class="w-full pl-11 pr-4 py-3 rounded-2xl bg-transparent text-[#0b1723] placeholder-slate-400 focus:outline-none transition font-mono font-bold tracking-wider uppercase text-sm">
+                                        class="w-full px-4 py-3 rounded-2xl bg-transparent text-[#0b1723] placeholder-slate-400 focus:outline-none transition font-mono font-bold tracking-wider uppercase text-sm">
                                 </div>
-                                <button type="submit" class="w-full sm:w-auto py-3 px-6 bg-white hover:bg-slate-50 text-[#0b1723] border border-slate-200/90 font-bold rounded-2xl shadow-sm transition text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">
+                                <button type="submit" class="w-full sm:w-auto py-3 px-6 bg-white hover:bg-slate-50 text-[#0b1723] border border-slate-200/90 font-bold rounded-2xl shadow-sm transition text-xs whitespace-nowrap">
                                     <span>Track Cargo</span>
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                                 </button>
                             </form>
 
                             @if(session('error'))
-                                <div class="mt-2.5 p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl text-xs font-semibold flex items-center gap-2">
-                                    <svg class="w-4 h-4 text-rose-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <div class="mt-2.5 p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl text-xs font-semibold">
                                     <span>{{ session('error') }}</span>
                                 </div>
                             @endif
@@ -198,7 +182,7 @@
                                     <div class="flex items-center gap-1.5 mb-1">
                                         <span class="text-[11px] font-mono font-bold text-[#1e3c4f]">CT-20261118-SEAEUR</span>
                                     </div>
-                                    <span class="block text-[10px] text-slate-500 font-medium">SE Asia ➔ Europe • Customs Hold (12h)</span>
+                                    <span class="block text-[10px] text-slate-500 font-medium">SE Asia to Europe - Customs Hold (12h)</span>
                                 </button>
                                 
                                 <button type="button" onclick="quickFillTrack('CT-20261118-ASIANAM')" 
@@ -206,7 +190,7 @@
                                     <div class="flex items-center gap-1.5 mb-1">
                                         <span class="text-[11px] font-mono font-bold text-rose-600">CT-20261118-ASIANAM</span>
                                     </div>
-                                    <span class="block text-[10px] text-slate-500 font-medium">Asia ➔ North America • Weather Delay (18h)</span>
+                                    <span class="block text-[10px] text-slate-500 font-medium">Asia to North America - Weather Delay (18h)</span>
                                 </button>
                                 
                                 <button type="button" onclick="quickFillTrack('CT-20261118-SEAAUS')" 
@@ -214,7 +198,7 @@
                                     <div class="flex items-center gap-1.5 mb-1">
                                         <span class="text-[11px] font-mono font-bold text-emerald-700">CT-20261118-SEAAUS</span>
                                     </div>
-                                    <span class="block text-[10px] text-slate-500 font-medium">SE Asia ➔ Australia • Doc Issue (24h)</span>
+                                    <span class="block text-[10px] text-slate-500 font-medium">SE Asia to Australia - Doc Issue (24h)</span>
                                 </button>
                             </div>
                         </div>
@@ -298,10 +282,7 @@
                                 <div class="space-y-2 max-h-28 overflow-y-auto hud-scroll pr-1">
                                     @foreach(collect($globeRoutes)->take(4) as $rt)
                                         <div onclick="focusRoute('{{ $rt['resi'] }}')" class="flex items-center justify-between text-[11px] p-1.5 rounded-xl hover:bg-white/50 cursor-pointer transition">
-                                            <div class="flex items-center gap-1.5">
-                                                <span class="w-2 h-2 rounded-full bg-white ring-1 ring-slate-400"></span>
-                                                <span class="font-mono font-bold text-slate-800">{{ $rt['origin']['code'] }} ➔ {{ $rt['destination']['code'] }}</span>
-                                            </div>
+                                            <span class="font-mono font-bold text-slate-800">{{ $rt['origin']['code'] }} - {{ $rt['destination']['code'] }}</span>
                                             <span class="text-[10px] text-[#2c566e] font-mono font-bold hover:underline">Focus</span>
                                         </div>
                                     @endforeach
@@ -358,7 +339,7 @@
                                                 <div class="text-[10px] text-[#2c566e] font-mono font-bold">{{ $s->origin?->code }}</div>
                                             </div>
                                             <div class="px-3 flex flex-col items-center">
-                                                <svg class="w-5 h-5 text-[#2c566e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                                <span class="text-xs font-mono font-bold text-[#2c566e]">to</span>
                                             </div>
                                             <div class="text-right">
                                                 <div class="text-[10px] text-slate-400 uppercase font-mono font-semibold">Destination</div>
@@ -390,10 +371,8 @@
 
                                 <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
                                     @guest
-                                        <a href="{{ route('login', ['resi' => $s->shipment_number]) }}" class="w-full py-2.5 px-4 bg-[#132836] hover:bg-[#0c1a24] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm font-mono group">
-                                            <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                        <a href="{{ route('login', ['resi' => $s->shipment_number]) }}" class="w-full py-2.5 px-4 bg-[#132836] hover:bg-[#0c1a24] text-white font-bold rounded-xl text-xs transition duration-200 text-center shadow-sm font-mono">
                                             <span>Login & Lacak Resi</span>
-                                            <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                         </a>
                                     @else
                                         @php
@@ -405,14 +384,12 @@
                                             <form action="{{ route('track.search') }}" method="POST" class="w-full">
                                                 @csrf
                                                 <input type="hidden" name="tracking_number" value="{{ $s->shipment_number }}">
-                                                <button type="submit" class="w-full py-2.5 px-4 bg-[#132836] hover:bg-[#0c1a24] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm">
+                                                <button type="submit" class="w-full py-2.5 px-4 bg-[#132836] hover:bg-[#0c1a24] text-white font-bold rounded-xl text-xs transition duration-200 shadow-sm">
                                                     <span>Track Milestone Details</span>
-                                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                                                 </button>
                                             </form>
                                         @else
-                                            <button type="button" disabled class="w-full py-2.5 px-3 bg-slate-200/90 text-slate-500 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 cursor-not-allowed font-mono">
-                                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                            <button type="button" disabled class="w-full py-2.5 px-3 bg-slate-200/90 text-slate-500 font-bold rounded-xl text-xs cursor-not-allowed font-mono">
                                                 <span>Privat (Bukan Pesanan Anda)</span>
                                             </button>
                                         @endif
@@ -440,9 +417,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         
                         <div class="p-6 rounded-2xl bg-[#f0f6fa] border border-sky-100/80 space-y-3 shadow-sm hover:border-slate-300 transition">
-                            <div class="w-12 h-12 rounded-2xl bg-[#132836] text-white flex items-center justify-center shadow-md">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                            </div>
+                            <span class="inline-block px-3 py-1 rounded-xl bg-[#132836] text-white text-[10px] font-mono font-bold uppercase tracking-wider">Delay Engine</span>
                             <h3 class="text-base font-bold text-slate-900">Deterministic Delay Engine</h3>
                             <p class="text-xs text-slate-600 leading-relaxed">
                                 Automatically categorizes transit deviations into LOW (+6h), MEDIUM (+18h), and HIGH (+48h) severity, dynamically updating expected arrival times.
@@ -450,9 +425,7 @@
                         </div>
 
                         <div class="p-6 rounded-2xl bg-[#f0f6fa] border border-sky-100/80 space-y-3 shadow-sm hover:border-slate-300 transition">
-                            <div class="w-12 h-12 rounded-2xl bg-[#284858] text-white flex items-center justify-center shadow-md">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
-                            </div>
+                            <span class="inline-block px-3 py-1 rounded-xl bg-[#284858] text-white text-[10px] font-mono font-bold uppercase tracking-wider">Weather Telemetry</span>
                             <h3 class="text-base font-bold text-slate-900">Live Open-Meteo Satellite Data</h3>
                             <p class="text-xs text-slate-600 leading-relaxed">
                                 Real-time atmospheric conditions, wind speed, and meteorological telemetry queried at active ocean coordinates without requiring API keys.
@@ -460,9 +433,7 @@
                         </div>
 
                         <div class="p-6 rounded-2xl bg-[#f0f6fa] border border-sky-100/80 space-y-3 shadow-sm hover:border-slate-300 transition">
-                            <div class="w-12 h-12 rounded-2xl bg-[#3c657a] text-white flex items-center justify-center shadow-md">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                            </div>
+                            <span class="inline-block px-3 py-1 rounded-xl bg-[#3c657a] text-white text-[10px] font-mono font-bold uppercase tracking-wider">RBAC Security</span>
                             <h3 class="text-base font-bold text-slate-900">Role-Based Access Control</h3>
                             <p class="text-xs text-slate-600 leading-relaxed">
                                 Strict role separation across Admin, Logistics Operator, and Customer portals with audit trail logging and printable airway bills (Resi).
@@ -507,27 +478,16 @@
                             <div class="p-6 rounded-2xl bg-[#f0f6fa] border border-sky-100/80 space-y-3 shadow-sm hover:border-slate-300 transition flex flex-col justify-between">
                                 <div>
                                     <div class="flex items-center justify-between mb-3">
-                                        <div class="w-12 h-12 rounded-2xl bg-[#132836] text-white flex items-center justify-center shadow-md">
-                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-                                        </div>
+                                        <span class="px-3 py-1.5 rounded-xl bg-[#132836] text-white text-xs font-mono font-bold shadow-sm">Group A</span>
                                         @guest
                                             <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-white text-slate-700 border border-slate-200/80 shadow-xs">ACTIVE</span>
                                         @else
                                             @if($isOwnerA)
-                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-xs flex items-center gap-1">
-                                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                                                    <span>MILIK ANDA</span>
-                                                </span>
+                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-xs">MILIK ANDA</span>
                                             @elseif($isStaff)
-                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-sky-100 text-[#1e3c4f] border border-sky-300 shadow-xs flex items-center gap-1">
-                                                    <span class="w-1.5 h-1.5 rounded-full bg-[#2a6d85]"></span>
-                                                    <span>STAF LOGISTIK</span>
-                                                </span>
+                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-sky-100 text-[#1e3c4f] border border-sky-300 shadow-xs">STAF LOGISTIK</span>
                                             @else
-                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-slate-200 text-slate-600 border border-slate-300 shadow-xs flex items-center gap-1">
-                                                    <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                                                    <span>TERKUNCI</span>
-                                                </span>
+                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-slate-200 text-slate-600 border border-slate-300 shadow-xs">TERKUNCI</span>
                                             @endif
                                         @endguest
                                     </div>
@@ -536,7 +496,7 @@
                                     <div class="my-4 p-3.5 bg-white/80 rounded-xl border border-sky-100/80 space-y-2 text-xs">
                                         <div class="flex items-center justify-between">
                                             <span class="text-slate-500 font-medium">Route:</span>
-                                            <span class="font-semibold text-slate-800">SE Asia → Europe</span>
+                                            <span class="font-semibold text-slate-800">SE Asia to Europe</span>
                                         </div>
                                         <div class="flex items-center justify-between">
                                             <span class="text-slate-500 font-medium">Delay Threshold:</span>
@@ -555,25 +515,21 @@
 
                                 @guest
                                     <a href="{{ route('login', ['resi' => 'CT-20261118-SEAEUR']) }}" 
-                                        class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm font-mono group">
-                                        <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                        class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 text-center shadow-sm font-mono">
                                         <span>Login & Lacak Resi</span>
-                                        <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                     </a>
                                 @else
                                     @if($canViewA)
                                         <form action="{{ route('track.search') }}" method="POST">
                                             @csrf
                                             <input type="hidden" name="tracking_number" value="CT-20261118-SEAEUR">
-                                            <button type="submit" class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm font-mono group">
+                                            <button type="submit" class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 shadow-sm font-mono">
                                                 <span>Lacak CT-20261118-SEAEUR</span>
-                                                <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                             </button>
                                         </form>
                                     @else
                                         <div class="space-y-1.5">
-                                            <button type="button" disabled class="w-full py-2.5 px-4 bg-slate-200/90 text-slate-500 font-bold rounded-xl text-xs flex items-center justify-center gap-2 font-mono cursor-not-allowed">
-                                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                            <button type="button" disabled class="w-full py-2.5 px-4 bg-slate-200/90 text-slate-500 font-bold rounded-xl text-xs font-mono cursor-not-allowed">
                                                 <span>Privat (Bukan Pesanan Anda)</span>
                                             </button>
                                             <p class="text-[10px] text-center text-slate-500 font-medium">Hanya untuk Ain Nurhadijah atau staf.</p>
@@ -586,27 +542,16 @@
                             <div class="p-6 rounded-2xl bg-[#f0f6fa] border border-sky-100/80 space-y-3 shadow-sm hover:border-slate-300 transition flex flex-col justify-between">
                                 <div>
                                     <div class="flex items-center justify-between mb-3">
-                                        <div class="w-12 h-12 rounded-2xl bg-[#284858] text-white flex items-center justify-center shadow-md">
-                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
-                                        </div>
+                                        <span class="px-3 py-1.5 rounded-xl bg-[#284858] text-white text-xs font-mono font-bold shadow-sm">Group B</span>
                                         @guest
                                             <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-white text-slate-700 border border-slate-200/80 shadow-xs">ACTIVE</span>
                                         @else
                                             @if($isOwnerB)
-                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-xs flex items-center gap-1">
-                                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                                                    <span>MILIK ANDA</span>
-                                                </span>
+                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-xs">MILIK ANDA</span>
                                             @elseif($isStaff)
-                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-sky-100 text-[#1e3c4f] border border-sky-300 shadow-xs flex items-center gap-1">
-                                                    <span class="w-1.5 h-1.5 rounded-full bg-[#2a6d85]"></span>
-                                                    <span>STAF LOGISTIK</span>
-                                                </span>
+                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-sky-100 text-[#1e3c4f] border border-sky-300 shadow-xs">STAF LOGISTIK</span>
                                             @else
-                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-slate-200 text-slate-600 border border-slate-300 shadow-xs flex items-center gap-1">
-                                                    <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                                                    <span>TERKUNCI</span>
-                                                </span>
+                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-slate-200 text-slate-600 border border-slate-300 shadow-xs">TERKUNCI</span>
                                             @endif
                                         @endguest
                                     </div>
@@ -615,7 +560,7 @@
                                     <div class="my-4 p-3.5 bg-white/80 rounded-xl border border-sky-100/80 space-y-2 text-xs">
                                         <div class="flex items-center justify-between">
                                             <span class="text-slate-500 font-medium">Route:</span>
-                                            <span class="font-semibold text-slate-800">Asia → North America</span>
+                                            <span class="font-semibold text-slate-800">Asia to North America</span>
                                         </div>
                                         <div class="flex items-center justify-between">
                                             <span class="text-slate-500 font-medium">Delay Threshold:</span>
@@ -634,25 +579,21 @@
 
                                 @guest
                                     <a href="{{ route('login', ['resi' => 'CT-20261118-ASIANAM']) }}" 
-                                        class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm font-mono group">
-                                        <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                        class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 text-center shadow-sm font-mono">
                                         <span>Login & Lacak Resi</span>
-                                        <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                     </a>
                                 @else
                                     @if($canViewB)
                                         <form action="{{ route('track.search') }}" method="POST">
                                             @csrf
                                             <input type="hidden" name="tracking_number" value="CT-20261118-ASIANAM">
-                                            <button type="submit" class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm font-mono group">
+                                            <button type="submit" class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 shadow-sm font-mono">
                                                 <span>Lacak CT-20261118-ASIANAM</span>
-                                                <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                             </button>
                                         </form>
                                     @else
                                         <div class="space-y-1.5">
-                                            <button type="button" disabled class="w-full py-2.5 px-4 bg-slate-200/90 text-slate-500 font-bold rounded-xl text-xs flex items-center justify-center gap-2 font-mono cursor-not-allowed">
-                                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                            <button type="button" disabled class="w-full py-2.5 px-4 bg-slate-200/90 text-slate-500 font-bold rounded-xl text-xs font-mono cursor-not-allowed">
                                                 <span>Privat (Bukan Pesanan Anda)</span>
                                             </button>
                                             <p class="text-[10px] text-center text-slate-500 font-medium">Hanya untuk Fahmi Fadillah atau staf.</p>
@@ -665,27 +606,16 @@
                             <div class="p-6 rounded-2xl bg-[#f0f6fa] border border-sky-100/80 space-y-3 shadow-sm hover:border-slate-300 transition flex flex-col justify-between">
                                 <div>
                                     <div class="flex items-center justify-between mb-3">
-                                        <div class="w-12 h-12 rounded-2xl bg-[#3c657a] text-white flex items-center justify-center shadow-md">
-                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                        </div>
+                                        <span class="px-3 py-1.5 rounded-xl bg-[#3c657a] text-white text-xs font-mono font-bold shadow-sm">Group C</span>
                                         @guest
                                             <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-white text-emerald-700 border border-emerald-200 shadow-xs">RESOLVED</span>
                                         @else
                                             @if($isOwnerC)
-                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-xs flex items-center gap-1">
-                                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                                                    <span>MILIK ANDA</span>
-                                                </span>
+                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-xs">MILIK ANDA</span>
                                             @elseif($isStaff)
-                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-sky-100 text-[#1e3c4f] border border-sky-300 shadow-xs flex items-center gap-1">
-                                                    <span class="w-1.5 h-1.5 rounded-full bg-[#2a6d85]"></span>
-                                                    <span>STAF LOGISTIK</span>
-                                                </span>
+                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-sky-100 text-[#1e3c4f] border border-sky-300 shadow-xs">STAF LOGISTIK</span>
                                             @else
-                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-slate-200 text-slate-600 border border-slate-300 shadow-xs flex items-center gap-1">
-                                                    <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                                                    <span>TERKUNCI</span>
-                                                </span>
+                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-slate-200 text-slate-600 border border-slate-300 shadow-xs">TERKUNCI</span>
                                             @endif
                                         @endguest
                                     </div>
@@ -694,7 +624,7 @@
                                     <div class="my-4 p-3.5 bg-white/80 rounded-xl border border-sky-100/80 space-y-2 text-xs">
                                         <div class="flex items-center justify-between">
                                             <span class="text-slate-500 font-medium">Route:</span>
-                                            <span class="font-semibold text-slate-800">SE Asia → Australia</span>
+                                            <span class="font-semibold text-slate-800">SE Asia to Australia</span>
                                         </div>
                                         <div class="flex items-center justify-between">
                                             <span class="text-slate-500 font-medium">Delay Threshold:</span>
@@ -713,25 +643,21 @@
 
                                 @guest
                                     <a href="{{ route('login', ['resi' => 'CT-20261118-SEAAUS']) }}" 
-                                        class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm font-mono group">
-                                        <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                        class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 text-center shadow-sm font-mono">
                                         <span>Login & Lacak Resi</span>
-                                        <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                     </a>
                                 @else
                                     @if($canViewC)
                                         <form action="{{ route('track.search') }}" method="POST">
                                             @csrf
                                             <input type="hidden" name="tracking_number" value="CT-20261118-SEAAUS">
-                                            <button type="submit" class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm font-mono group">
+                                            <button type="submit" class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 shadow-sm font-mono">
                                                 <span>Lacak CT-20261118-SEAAUS</span>
-                                                <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                             </button>
                                         </form>
                                     @else
                                         <div class="space-y-1.5">
-                                            <button type="button" disabled class="w-full py-2.5 px-4 bg-slate-200/90 text-slate-500 font-bold rounded-xl text-xs flex items-center justify-center gap-2 font-mono cursor-not-allowed">
-                                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                            <button type="button" disabled class="w-full py-2.5 px-4 bg-slate-200/90 text-slate-500 font-bold rounded-xl text-xs font-mono cursor-not-allowed">
                                                 <span>Privat (Bukan Pesanan Anda)</span>
                                             </button>
                                             <p class="text-[10px] text-center text-slate-500 font-medium">Hanya untuk Suhaila Azmi atau staf.</p>
@@ -768,8 +694,7 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-3">
                             <h2 class="text-2xl font-black font-mono text-slate-900 tracking-tight">{{ $shipment->shipment_number }}</h2>
-                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f0f6fa] border border-sky-200/80 text-xs font-bold text-[#1e3c4f]">
-                                <svg class="w-3.5 h-3.5 text-[#2c566e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                            <div class="inline-flex items-center px-3 py-1 rounded-full bg-[#f0f6fa] border border-sky-200/80 text-xs font-bold text-[#1e3c4f]">
                                 <span>Atas Nama: <strong class="text-slate-900 font-extrabold">{{ $shipment->customer?->name ?? 'Direct Consignee' }}</strong></span>
                             </div>
                             @auth
@@ -777,13 +702,11 @@
                                     $cRole = is_object(Auth::user()->role) ? Auth::user()->role->value : Auth::user()->role;
                                 @endphp
                                 @if(Auth::id() === $shipment->customer_id)
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
-                                        <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
                                         <span>Pemilik Terverifikasi</span>
                                     </span>
                                 @elseif(in_array($cRole, ['ADMIN', 'OPERATOR']))
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-[#1e3c4f] border border-sky-200 text-xs font-bold">
-                                        <svg class="w-3.5 h-3.5 text-[#2a6d85]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-sky-50 text-[#1e3c4f] border border-sky-200 text-xs font-bold">
                                         <span>Pengawas Logistik ({{ $cRole }})</span>
                                     </span>
                                 @endif
@@ -792,8 +715,7 @@
                     </div>
 
                     <div class="flex items-center gap-3 w-full md:w-auto">
-                        <a href="{{ route('track.index') }}" class="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200/80 font-bold rounded-2xl text-xs transition flex items-center gap-1.5 shadow-sm">
-                            <svg class="w-4 h-4 text-[#2c566e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        <a href="{{ route('track.index') }}" class="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200/80 font-bold rounded-2xl text-xs transition shadow-sm">
                             <span>Back to 3D Globe</span>
                         </a>
 
@@ -809,33 +731,21 @@
                 @if(isset($delayStatus))
                     @if($delayStatus['is_delayed'])
                         <div class="bg-amber-50 border border-amber-200 rounded-3xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
-                            <div class="flex items-start gap-3.5">
-                                <div class="p-2.5 bg-amber-100 text-amber-700 rounded-2xl mt-0.5 border border-amber-200">
-                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 class="text-sm font-black text-amber-900 uppercase tracking-wide">Transit Delay Detected ({{ $delayStatus['severity'] }} Severity)</h4>
+                                    <span class="px-2 py-0.5 bg-amber-200 text-amber-900 rounded text-[10px] font-mono font-bold">+{{ $delayStatus['delay_hours'] }} Hours</span>
                                 </div>
-                                <div>
-                                    <div class="flex items-center gap-2">
-                                        <h4 class="text-sm font-black text-amber-900 uppercase tracking-wide">Transit Delay Detected ({{ $delayStatus['severity'] }} Severity)</h4>
-                                        <span class="px-2 py-0.5 bg-amber-200 text-amber-900 rounded text-[10px] font-mono font-bold">+{{ $delayStatus['delay_hours'] }} Hours</span>
-                                    </div>
-                                    <p class="text-xs text-amber-800 mt-1">{{ $delayStatus['message'] }}</p>
-                                </div>
+                                <p class="text-xs text-amber-800 mt-1">{{ $delayStatus['message'] }}</p>
                             </div>
                             <span class="text-[11px] font-mono font-semibold text-amber-800 bg-white px-3 py-1.5 rounded-xl border border-amber-200 shadow-sm">
                                 Expected: {{ \Carbon\Carbon::parse($delayStatus['expected_arrival'])->format('d M Y, H:i') }}
                             </span>
                         </div>
                     @else
-                        <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-4 flex items-center justify-between shadow-sm">
-                            <div class="flex items-center gap-3">
-                                <div class="p-2 bg-emerald-100 text-emerald-700 rounded-xl border border-emerald-200">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                                </div>
-                                <div>
-                                    <h4 class="text-xs font-bold text-emerald-900 uppercase">On Schedule</h4>
-                                    <p class="text-xs text-emerald-700">{{ $delayStatus['message'] }}</p>
-                                </div>
-                            </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-4 shadow-sm">
+                            <h4 class="text-xs font-bold text-emerald-900 uppercase">On Schedule</h4>
+                            <p class="text-xs text-emerald-700">{{ $delayStatus['message'] }}</p>
                         </div>
                     @endif
                 @endif
@@ -936,15 +846,6 @@
                                         <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-sky-200">Live Weather Telemetry</span>
                                         <h4 class="text-base font-bold mt-0.5">Current Checkpoint</h4>
                                     </div>
-                                    <div class="p-2 rounded-2xl bg-white/10 border border-white/15 text-sky-200">
-                                        @if(($weather['icon'] ?? '') === 'sun')
-                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                                        @elseif(in_array($weather['icon'] ?? '', ['rain', 'storm']))
-                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                                        @else
-                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
-                                        @endif
-                                    </div>
                                 </div>
                                 <div class="flex items-baseline gap-2 mb-3">
                                     <span class="text-3xl font-black font-mono">{{ $weather['temperature'] }}°C</span>
@@ -977,8 +878,7 @@
                             <h4 class="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest">Cargo Specifications</h4>
                             <div class="flex justify-between items-center text-xs pb-2 border-b border-slate-100">
                                 <span class="text-slate-500">Atas Nama (Customer):</span>
-                                <span class="font-bold text-[#1e3c4f] flex items-center gap-1.5">
-                                    <svg class="w-3.5 h-3.5 text-[#2c566e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                <span class="font-bold text-[#1e3c4f]">
                                     {{ $shipment->customer?->name ?? 'Direct Consignee' }}
                                 </span>
                             </div>
