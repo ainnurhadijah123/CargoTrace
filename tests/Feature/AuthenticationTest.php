@@ -107,4 +107,19 @@ class AuthenticationTest extends TestCase
                 ],
             ]);
     }
+
+    public function test_auth_forms_disable_bfcache_and_expose_csrf_refresh(): void
+    {
+        $loginResponse = $this->get(route('login'));
+        $loginResponse->assertStatus(200);
+        $this->assertStringContainsString('no-store', (string) $loginResponse->headers->get('Cache-Control'));
+
+        $registerResponse = $this->get(route('register'));
+        $registerResponse->assertStatus(200);
+        $this->assertStringContainsString('no-store', (string) $registerResponse->headers->get('Cache-Control'));
+
+        $csrfResponse = $this->getJson(route('csrf.token'));
+        $csrfResponse->assertStatus(200)->assertJsonStructure(['token']);
+        $this->assertStringContainsString('no-store', (string) $csrfResponse->headers->get('Cache-Control'));
+    }
 }

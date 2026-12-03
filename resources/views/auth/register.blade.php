@@ -59,6 +59,13 @@
                 </div>
             </div>
 
+            <!-- Warning Notification -->
+            @if(session('warning'))
+                <div class="mb-5 p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 text-amber-900 text-xs font-medium shadow-sm">
+                    <span>{{ session('warning') }}</span>
+                </div>
+            @endif
+
             <!-- Error Notification -->
             @if($errors->any())
                 <div class="mb-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium space-y-1 shadow-sm">
@@ -116,5 +123,27 @@
 
         </div>
     </div>
+
+    <script>
+        function refreshCsrfToken() {
+            fetch('{{ route('csrf.token') }}', { cache: 'no-store', credentials: 'same-origin' })
+                .then(res => res.ok ? res.json() : null)
+                .then(data => {
+                    if (data && data.token) {
+                        const input = document.querySelector('input[name="_token"]');
+                        if (input) input.value = data.token;
+                    }
+                })
+                .catch(() => {});
+        }
+
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) refreshCsrfToken();
+        });
+
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') refreshCsrfToken();
+        });
+    </script>
 </body>
 </html>

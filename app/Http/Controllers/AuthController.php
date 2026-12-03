@@ -18,7 +18,13 @@ class AuthController extends Controller
             session(['intended_tracking_resi' => $request->resi]);
         }
 
-        return view('auth.login');
+        return response()
+            ->view('auth.login')
+            ->withHeaders([
+                'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0',
+                'Pragma' => 'no-cache',
+                'Expires' => 'Sat, 01 Jan 2000 00:00:00 GMT',
+            ]);
     }
 
     // Memproses login
@@ -72,7 +78,13 @@ class AuthController extends Controller
     // Menampilkan form register
     public function showRegisterForm()
     {
-        return view('auth.register');
+        return response()
+            ->view('auth.register')
+            ->withHeaders([
+                'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0',
+                'Pragma' => 'no-cache',
+                'Expires' => 'Sat, 01 Jan 2000 00:00:00 GMT',
+            ]);
     }
 
     // Memproses register akun baru
