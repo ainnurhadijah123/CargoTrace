@@ -4,7 +4,7 @@
 @section('header_title', 'Tambah Armada Baru')
 
 @section('content')
-    <div class="max-w-2xl bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-10">
         <div class="p-6 border-b border-slate-200 bg-slate-50/50">
             <h3 class="text-lg font-bold text-slate-800">Formulir Data Armada</h3>
         </div>

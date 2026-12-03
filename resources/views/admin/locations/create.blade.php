@@ -7,7 +7,7 @@
     <!-- CSS Leaflet -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
-    <div class="max-w-4xl bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-10">
         <div class="p-6 border-b border-slate-200 bg-slate-50/50">
             <h3 class="text-lg font-bold text-slate-800">Formulir Data Lokasi</h3>
         </div>

@@ -7,9 +7,15 @@
     <!-- CSS Leaflet -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
-    <div class="max-w-4xl bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-10">
-        <div class="p-6 border-b border-slate-200 bg-slate-50/50">
-            <h3 class="text-lg font-bold text-slate-800">{{ $shipment ? 'Formulir Edit Resi' : 'Formulir Pembuatan Resi Baru' }}</h3>
+    <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-10">
+        <div class="p-6 border-b border-slate-200/80 bg-white/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+                <h3 class="text-lg font-bold text-slate-800">{{ $shipment ? 'Formulir Edit Resi' : 'Formulir Pembuatan Resi Baru' }}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Lengkapi data pelanggan, armada, rute pelabuhan/kota, jadwal, serta rincian kargo.</p>
+            </div>
+            <a href="{{ auth()->user()->isAdmin() ? route('admin.shipments.index') : route('operator.dashboard') }}" class="text-xs font-bold text-slate-600 hover:text-slate-900 bg-white/80 hover:bg-white border border-slate-200 px-3.5 py-1.5 rounded-xl transition self-start sm:self-auto">
+                &larr; Kembali
+            </a>
         </div>
 
         <form action="{{ $shipment ? (auth()->user()->isAdmin() ? route('admin.shipments.update', $shipment) : route('operator.shipments.update', $shipment->shipment_number)) : (auth()->user()->isAdmin() ? route('admin.shipments.store') : route('operator.shipments.store')) }}" method="POST">
