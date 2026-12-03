@@ -51,11 +51,12 @@
             <span class="text-xs font-bold bg-white/15 text-teal-100 border border-white/20 px-2.5 py-1 rounded-lg uppercase tracking-wider backdrop-blur">Logistics Operator</span>
         </div>
         <div class="flex items-center gap-4">
-            <a href="{{ route('operator.dashboard') }}" class="text-xs font-bold text-teal-100 hover:text-white transition bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg border border-white/20">
+            <a href="{{ route('operator.dashboard') }}" class="text-xs font-bold text-teal-100 hover:text-white transition flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg border border-white/20">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                 <span>Kembali ke Dashboard</span>
             </a>
             <a href="{{ route('track.index') }}" target="_blank" class="text-xs font-bold text-teal-100 hover:text-white underline hidden sm:inline">
-                Portal Pelacakan Publik
+                Portal Pelacakan Publik &nearr;
             </a>
             <form action="{{ route('logout') }}" method="POST" class="inline m-0">
                 @csrf

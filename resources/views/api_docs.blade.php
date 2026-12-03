@@ -53,7 +53,8 @@
                 <a href="{{ route('api.docs.download') }}" class="inline-flex items-center px-3.5 py-2 text-xs font-bold rounded-xl bg-white hover:bg-slate-50 border border-slate-300 shadow-sm text-slate-700 transition">
                     <span>Download Postman (.json)</span>
                 </a>
-                <a href="{{ route('track.index') }}" class="inline-flex items-center px-4 py-2 text-xs font-bold rounded-xl bg-[#0c1a24] hover:bg-slate-800 text-white transition shadow-sm">
+                <a href="{{ route('track.index') }}" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-[#0c1a24] hover:bg-slate-800 text-white transition shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                     <span>Kembali ke Web</span>
                 </a>
             </div>

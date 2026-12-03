@@ -85,8 +85,9 @@
                         <span class="hidden lg:inline-block text-xs font-mono font-bold text-slate-500 uppercase">
                             | {{ $userRole }}
                         </span>
-                        <a href="{{ $dashRoute }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-5 py-2.5 rounded-full transition">
+                        <a href="{{ $dashRoute }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-5 py-2.5 rounded-full transition flex items-center gap-1.5">
                             <span>Dashboard</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                         </a>
                     </div>
                 @else
@@ -159,8 +160,9 @@
                                         placeholder="ENTER RESI : CT-20261118-SEAEUR" required 
                                         class="w-full px-4 py-3 rounded-2xl bg-transparent text-[#0b1723] placeholder-slate-400 focus:outline-none transition font-mono font-bold tracking-wider uppercase text-sm">
                                 </div>
-                                <button type="submit" class="w-full sm:w-auto py-3 px-6 bg-white hover:bg-slate-50 text-[#0b1723] border border-slate-200/90 font-bold rounded-2xl shadow-sm transition text-xs whitespace-nowrap">
+                                <button type="submit" class="w-full sm:w-auto py-3 px-6 bg-white hover:bg-slate-50 text-[#0b1723] border border-slate-200/90 font-bold rounded-2xl shadow-sm transition text-xs flex items-center justify-center gap-1.5 whitespace-nowrap">
                                     <span>Track Cargo</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                                 </button>
                             </form>
 
@@ -182,7 +184,7 @@
                                     <div class="flex items-center gap-1.5 mb-1">
                                         <span class="text-[11px] font-mono font-bold text-[#1e3c4f]">CT-20261118-SEAEUR</span>
                                     </div>
-                                    <span class="block text-[10px] text-slate-500 font-medium">SE Asia to Europe - Customs Hold (12h)</span>
+                                    <span class="block text-[10px] text-slate-500 font-medium">SE Asia ➔ Europe - Customs Hold (12h)</span>
                                 </button>
                                 
                                 <button type="button" onclick="quickFillTrack('CT-20261118-ASIANAM')" 
@@ -190,7 +192,7 @@
                                     <div class="flex items-center gap-1.5 mb-1">
                                         <span class="text-[11px] font-mono font-bold text-rose-600">CT-20261118-ASIANAM</span>
                                     </div>
-                                    <span class="block text-[10px] text-slate-500 font-medium">Asia to North America - Weather Delay (18h)</span>
+                                    <span class="block text-[10px] text-slate-500 font-medium">Asia ➔ North America - Weather Delay (18h)</span>
                                 </button>
                                 
                                 <button type="button" onclick="quickFillTrack('CT-20261118-SEAAUS')" 
@@ -198,7 +200,7 @@
                                     <div class="flex items-center gap-1.5 mb-1">
                                         <span class="text-[11px] font-mono font-bold text-emerald-700">CT-20261118-SEAAUS</span>
                                     </div>
-                                    <span class="block text-[10px] text-slate-500 font-medium">SE Asia to Australia - Doc Issue (24h)</span>
+                                    <span class="block text-[10px] text-slate-500 font-medium">SE Asia ➔ Australia - Doc Issue (24h)</span>
                                 </button>
                             </div>
                         </div>
@@ -282,7 +284,7 @@
                                 <div class="space-y-2 max-h-28 overflow-y-auto hud-scroll pr-1">
                                     @foreach(collect($globeRoutes)->take(4) as $rt)
                                         <div onclick="focusRoute('{{ $rt['resi'] }}')" class="flex items-center justify-between text-[11px] p-1.5 rounded-xl hover:bg-white/50 cursor-pointer transition">
-                                            <span class="font-mono font-bold text-slate-800">{{ $rt['origin']['code'] }} - {{ $rt['destination']['code'] }}</span>
+                                            <span class="font-mono font-bold text-slate-800">{{ $rt['origin']['code'] }} ➔ {{ $rt['destination']['code'] }}</span>
                                             <span class="text-[10px] text-[#2c566e] font-mono font-bold hover:underline">Focus</span>
                                         </div>
                                     @endforeach
@@ -339,7 +341,7 @@
                                                 <div class="text-[10px] text-[#2c566e] font-mono font-bold">{{ $s->origin?->code }}</div>
                                             </div>
                                             <div class="px-3 flex flex-col items-center">
-                                                <span class="text-xs font-mono font-bold text-[#2c566e]">to</span>
+                                                <svg class="w-5 h-5 text-[#2c566e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                                             </div>
                                             <div class="text-right">
                                                 <div class="text-[10px] text-slate-400 uppercase font-mono font-semibold">Destination</div>
@@ -371,8 +373,9 @@
 
                                 <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
                                     @guest
-                                        <a href="{{ route('login', ['resi' => $s->shipment_number]) }}" class="w-full py-2.5 px-4 bg-[#132836] hover:bg-[#0c1a24] text-white font-bold rounded-xl text-xs transition duration-200 text-center shadow-sm font-mono">
+                                        <a href="{{ route('login', ['resi' => $s->shipment_number]) }}" class="w-full py-2.5 px-4 bg-[#132836] hover:bg-[#0c1a24] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm font-mono group">
                                             <span>Login & Lacak Resi</span>
+                                            <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                         </a>
                                     @else
                                         @php
@@ -384,8 +387,9 @@
                                             <form action="{{ route('track.search') }}" method="POST" class="w-full">
                                                 @csrf
                                                 <input type="hidden" name="tracking_number" value="{{ $s->shipment_number }}">
-                                                <button type="submit" class="w-full py-2.5 px-4 bg-[#132836] hover:bg-[#0c1a24] text-white font-bold rounded-xl text-xs transition duration-200 shadow-sm">
+                                                <button type="submit" class="w-full py-2.5 px-4 bg-[#132836] hover:bg-[#0c1a24] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm">
                                                     <span>Track Milestone Details</span>
+                                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                                                 </button>
                                             </form>
                                         @else
@@ -496,7 +500,7 @@
                                     <div class="my-4 p-3.5 bg-white/80 rounded-xl border border-sky-100/80 space-y-2 text-xs">
                                         <div class="flex items-center justify-between">
                                             <span class="text-slate-500 font-medium">Route:</span>
-                                            <span class="font-semibold text-slate-800">SE Asia to Europe</span>
+                                            <span class="font-semibold text-slate-800">SE Asia → Europe</span>
                                         </div>
                                         <div class="flex items-center justify-between">
                                             <span class="text-slate-500 font-medium">Delay Threshold:</span>
@@ -515,16 +519,18 @@
 
                                 @guest
                                     <a href="{{ route('login', ['resi' => 'CT-20261118-SEAEUR']) }}" 
-                                        class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 text-center shadow-sm font-mono">
+                                        class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm font-mono group">
                                         <span>Login & Lacak Resi</span>
+                                        <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                     </a>
                                 @else
                                     @if($canViewA)
                                         <form action="{{ route('track.search') }}" method="POST">
                                             @csrf
                                             <input type="hidden" name="tracking_number" value="CT-20261118-SEAEUR">
-                                            <button type="submit" class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 shadow-sm font-mono">
+                                            <button type="submit" class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm font-mono group">
                                                 <span>Lacak CT-20261118-SEAEUR</span>
+                                                <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                             </button>
                                         </form>
                                     @else
@@ -560,7 +566,7 @@
                                     <div class="my-4 p-3.5 bg-white/80 rounded-xl border border-sky-100/80 space-y-2 text-xs">
                                         <div class="flex items-center justify-between">
                                             <span class="text-slate-500 font-medium">Route:</span>
-                                            <span class="font-semibold text-slate-800">Asia to North America</span>
+                                            <span class="font-semibold text-slate-800">Asia → North America</span>
                                         </div>
                                         <div class="flex items-center justify-between">
                                             <span class="text-slate-500 font-medium">Delay Threshold:</span>
@@ -579,16 +585,18 @@
 
                                 @guest
                                     <a href="{{ route('login', ['resi' => 'CT-20261118-ASIANAM']) }}" 
-                                        class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 text-center shadow-sm font-mono">
+                                        class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm font-mono group">
                                         <span>Login & Lacak Resi</span>
+                                        <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                     </a>
                                 @else
                                     @if($canViewB)
                                         <form action="{{ route('track.search') }}" method="POST">
                                             @csrf
                                             <input type="hidden" name="tracking_number" value="CT-20261118-ASIANAM">
-                                            <button type="submit" class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 shadow-sm font-mono">
+                                            <button type="submit" class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm font-mono group">
                                                 <span>Lacak CT-20261118-ASIANAM</span>
+                                                <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                             </button>
                                         </form>
                                     @else
@@ -624,7 +632,7 @@
                                     <div class="my-4 p-3.5 bg-white/80 rounded-xl border border-sky-100/80 space-y-2 text-xs">
                                         <div class="flex items-center justify-between">
                                             <span class="text-slate-500 font-medium">Route:</span>
-                                            <span class="font-semibold text-slate-800">SE Asia to Australia</span>
+                                            <span class="font-semibold text-slate-800">SE Asia → Australia</span>
                                         </div>
                                         <div class="flex items-center justify-between">
                                             <span class="text-slate-500 font-medium">Delay Threshold:</span>
@@ -643,16 +651,18 @@
 
                                 @guest
                                     <a href="{{ route('login', ['resi' => 'CT-20261118-SEAAUS']) }}" 
-                                        class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 text-center shadow-sm font-mono">
+                                        class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm font-mono group">
                                         <span>Login & Lacak Resi</span>
+                                        <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                     </a>
                                 @else
                                     @if($canViewC)
                                         <form action="{{ route('track.search') }}" method="POST">
                                             @csrf
                                             <input type="hidden" name="tracking_number" value="CT-20261118-SEAAUS">
-                                            <button type="submit" class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 shadow-sm font-mono">
+                                            <button type="submit" class="w-full py-2.5 px-4 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] text-white font-bold rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 shadow-sm font-mono group">
                                                 <span>Lacak CT-20261118-SEAAUS</span>
+                                                <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                             </button>
                                         </form>
                                     @else
@@ -715,7 +725,8 @@
                     </div>
 
                     <div class="flex items-center gap-3 w-full md:w-auto">
-                        <a href="{{ route('track.index') }}" class="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200/80 font-bold rounded-2xl text-xs transition shadow-sm">
+                        <a href="{{ route('track.index') }}" class="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200/80 font-bold rounded-2xl text-xs transition flex items-center gap-1.5 shadow-sm">
+                            <svg class="w-4 h-4 text-[#2c566e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                             <span>Back to 3D Globe</span>
                         </a>
 

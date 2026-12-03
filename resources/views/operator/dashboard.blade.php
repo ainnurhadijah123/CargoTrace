@@ -51,7 +51,7 @@
         <div class="flex items-center gap-4">
             <span class="text-xs font-semibold text-teal-100 hidden sm:inline">Petugas: {{ auth()->user()->name }}</span>
             <a href="{{ route('track.index') }}" target="_blank" class="text-xs font-bold text-teal-100 hover:text-white underline">
-                Portal Pelacakan Publik
+                Portal Pelacakan Publik &nearr;
             </a>
             <form action="{{ route('logout') }}" method="POST" class="inline m-0">
                 @csrf
@@ -231,7 +231,7 @@
                                             Detail, Peta & Event
                                         </a>
                                         <a href="{{ route('operator.shipments.edit', $shipment->shipment_number) }}" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition border border-slate-200">
-                                            Status
+                                            Status &rarr;
                                         </a>
                                     </div>
                                 </td>

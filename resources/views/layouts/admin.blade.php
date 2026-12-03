@@ -172,11 +172,11 @@
             <div class="nav-section-divider hidden border-t border-white/10 my-2"></div>
 
             <a href="{{ route('intelligence.index') }}" target="_blank" class="nav-item flex items-center px-3.5 py-2.5 rounded-xl font-bold text-xs hover:bg-white/10 text-white/75 hover:text-white transition relative group" title="Global Trade Intelligence">
-                <span class="nav-label truncate">Global Intelligence</span>
+                <span class="nav-label truncate">Global Intelligence &nearr;</span>
             </a>
 
             <a href="{{ route('track.index') }}" target="_blank" class="nav-item flex items-center px-3.5 py-2.5 rounded-xl font-bold text-xs hover:bg-white/10 text-white/75 hover:text-white transition relative group" title="Live Tracking Portal">
-                <span class="nav-label truncate">Portal Pelacakan</span>
+                <span class="nav-label truncate">Portal Pelacakan &nearr;</span>
             </a>
         </nav>
         

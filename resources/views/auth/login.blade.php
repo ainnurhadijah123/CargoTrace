@@ -39,7 +39,8 @@
         
         <!-- Back to Tracking Portal Button -->
         <div class="mb-4">
-            <a href="{{ route('track.index') }}" class="inline-flex items-center text-xs font-bold text-slate-600 hover:text-[#0b1723] bg-white/70 hover:bg-white px-4 py-2 rounded-full border border-white/90 shadow-sm backdrop-blur transition duration-200">
+            <a href="{{ route('track.index') }}" class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-[#0b1723] bg-white/70 hover:bg-white px-4 py-2 rounded-full border border-white/90 shadow-sm backdrop-blur transition duration-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                 <span>Portal Pelacakan</span>
             </a>
         </div>
@@ -108,8 +109,9 @@
 
                 <div class="pt-2">
                     <button type="submit" 
-                        class="w-full py-3.5 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] font-bold rounded-2xl text-white transition duration-200 shadow-lg shadow-slate-900/15 text-sm">
+                        class="w-full py-3.5 bg-[#0c1a24] hover:bg-[#1a3142] active:scale-[0.99] font-bold rounded-2xl text-white transition duration-200 shadow-lg shadow-slate-900/15 flex items-center justify-center gap-2 text-sm">
                         <span>Masuk ke Akun</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </button>
                 </div>
             </form>

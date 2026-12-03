@@ -130,7 +130,7 @@
                     <h3 class="text-sm font-bold text-rose-900">Priority Exception Action Queue</h3>
                     <p class="text-xs text-rose-700">Immediate operations intervention required for held or delayed shipments.</p>
                 </div>
-                <a href="{{ route('admin.shipments.index') }}" class="text-xs font-bold text-rose-700 hover:text-rose-900 underline">View all shipments</a>
+                <a href="{{ route('admin.shipments.index') }}" class="text-xs font-bold text-rose-700 hover:text-rose-900 underline">View all shipments &rarr;</a>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">

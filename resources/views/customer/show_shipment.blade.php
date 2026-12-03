@@ -61,8 +61,9 @@
                 <span class="text-xs font-semibold text-sky-100 hidden md:inline">{{ auth()->user()->name }}</span>
             </div>
             
-            <a href="{{ route('customer.dashboard') }}" class="text-xs font-semibold text-sky-100 hover:text-white transition py-1.5 px-3 rounded-xl hover:bg-white/10">
-                <span>Dashboard</span>
+            <a href="{{ route('customer.dashboard') }}" class="text-xs font-semibold text-sky-100 hover:text-white transition flex items-center gap-1 py-1.5 px-3 rounded-xl hover:bg-white/10">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                <span class="hidden sm:inline">Dashboard</span>
             </a>
 
             <form action="{{ route('logout') }}" method="POST" class="inline m-0">
@@ -109,7 +110,8 @@
                 <a href="{{ route('shipments.print', $shipment->shipment_number) }}" target="_blank" class="flex-1 md:flex-initial inline-flex items-center justify-center px-4 py-2.5 bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white rounded-xl text-xs font-bold transition shadow-md shadow-sky-900/15" title="Cetak Dokumen Resi / Struk Pengiriman">
                     <span>Cetak Struk / Resi</span>
                 </a>
-                <a href="{{ route('customer.dashboard') }}" class="flex-1 md:flex-initial inline-flex items-center justify-center px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition shadow-sm border border-slate-200">
+                <a href="{{ route('customer.dashboard') }}" class="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition shadow-sm border border-slate-200">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                     <span>Semua Kiriman</span>
                 </a>
             </div>

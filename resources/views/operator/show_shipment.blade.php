@@ -50,8 +50,8 @@
             <span class="text-xs font-bold bg-white/15 text-teal-100 border border-white/20 px-2.5 py-1 rounded-lg uppercase tracking-wider backdrop-blur">Logistics Operator</span>
         </div>
         <div class="flex items-center gap-4">
-            <a href="{{ route('operator.dashboard') }}" class="text-xs font-bold text-teal-100 hover:text-white transition">
-                Kembali ke Dashboard
+            <a href="{{ route('operator.dashboard') }}" class="text-xs font-bold text-teal-100 hover:text-white transition flex items-center gap-1">
+                &larr; Kembali ke Dashboard
             </a>
             <form action="{{ route('logout') }}" method="POST" class="inline m-0">
                 @csrf
@@ -91,7 +91,7 @@
             </div>
             <div class="flex items-center gap-2">
                 <a href="{{ route('operator.dashboard') }}" class="px-3.5 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-bold transition shadow-sm">
-                    Manifes
+                    &larr; Manifes
                 </a>
                 <a href="{{ route('admin.shipments.print', $shipment->id) }}" target="_blank" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition shadow-sm">
                     Print Label Resi

@@ -50,8 +50,8 @@
         </div>
         <div class="flex items-center gap-4">
             <span class="text-xs font-semibold text-teal-100 hidden sm:inline">Petugas: {{ auth()->user()->name }}</span>
-            <a href="{{ route('operator.shipments.show', $shipment->shipment_number) }}" class="text-xs font-bold text-teal-100 hover:text-white transition">
-                Detail Resi
+            <a href="{{ route('operator.shipments.show', $shipment->shipment_number) }}" class="text-xs font-bold text-teal-100 hover:text-white transition flex items-center gap-1">
+                &larr; Detail Resi
             </a>
             <form action="{{ route('logout') }}" method="POST" class="inline m-0">
                 @csrf
@@ -79,7 +79,8 @@
                     <h1 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">Pembaruan Status Pengiriman</h1>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1">Rekam checkpoint perjalanan logistik dan transisi status pengiriman secara deterministik.</p>
                 </div>
-                <a href="{{ route('operator.shipments.show', $shipment->shipment_number) }}" class="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl shadow-xs transition self-start sm:self-auto">
+                <a href="{{ route('operator.shipments.show', $shipment->shipment_number) }}" class="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl shadow-xs transition flex items-center gap-1.5 self-start sm:self-auto">
+                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                     <span>Kembali ke Detail</span>
                 </a>
             </div>

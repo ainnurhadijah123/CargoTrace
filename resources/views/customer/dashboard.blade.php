@@ -58,14 +58,16 @@
                 <span class="text-xs font-semibold text-sky-100 hidden sm:inline">{{ auth()->user()->name }}</span>
             </div>
 
-            <a href="{{ route('intelligence.index') }}" target="_blank" class="text-xs font-semibold text-sky-100 hover:text-white transition py-1.5 px-3 rounded-xl hover:bg-white/10">
+            <a href="{{ route('intelligence.index') }}" target="_blank" class="text-xs font-semibold text-sky-100 hover:text-white transition flex items-center gap-1 py-1.5 px-3 rounded-xl hover:bg-white/10">
                 <span class="hidden md:inline">Global Intelligence</span>
                 <span class="md:hidden">Info</span>
+                <span class="text-sky-300">&nearr;</span>
             </a>
 
-            <a href="{{ route('track.index') }}" target="_blank" class="text-xs font-semibold text-sky-100 hover:text-white transition py-1.5 px-3 rounded-xl hover:bg-white/10">
+            <a href="{{ route('track.index') }}" target="_blank" class="text-xs font-semibold text-sky-100 hover:text-white transition flex items-center gap-1 py-1.5 px-3 rounded-xl hover:bg-white/10">
                 <span class="hidden md:inline">Lacak Resi Publik</span>
                 <span class="md:hidden">Publik</span>
+                <span class="text-sky-300">&nearr;</span>
             </a>
 
             <form action="{{ route('logout') }}" method="POST" class="inline m-0">
@@ -255,7 +257,7 @@
 
                     <div class="flex items-center gap-2 mt-2">
                         <a href="{{ route('customer.shipments.show', $shipment->shipment_number) }}" class="flex-1 text-center bg-sky-50/80 hover:bg-sky-600 text-sky-700 hover:text-white font-bold py-2.5 rounded-xl transition text-xs border border-sky-200">
-                            Lihat Peta Rute & Timeline
+                            Lihat Peta Rute & Timeline &rarr;
                         </a>
                         <a href="{{ route('shipments.print', $shipment->shipment_number) }}" target="_blank" class="px-3.5 py-2.5 bg-white/70 hover:bg-sky-50 text-slate-600 hover:text-sky-700 rounded-xl transition border border-white/90 shadow-sm text-xs font-bold" title="Cetak Struk / Resi Pengiriman">
                             Cetak

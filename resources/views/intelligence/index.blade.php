@@ -76,8 +76,9 @@
                             default => route('customer.dashboard'),
                         };
                     @endphp
-                    <a href="{{ $dashRoute }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-4 py-2 rounded-full transition">
+                    <a href="{{ $dashRoute }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-4 py-2 rounded-full transition flex items-center gap-1.5">
                         <span>Dashboard ({{ $userRole }})</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </a>
                 @else
                     <a href="{{ route('login') }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-4 py-2 rounded-full transition">
