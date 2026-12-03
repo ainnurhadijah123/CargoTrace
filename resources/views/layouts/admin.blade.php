@@ -251,10 +251,11 @@
                     openMobileSidebar();
                 }
             } else {
-                // Desktop behavior: toggle expanded (w-64) vs mini icon mode (w-20)
-                const isMini = sidebar.classList.contains('sidebar-mini');
-                applyMiniSidebar(!isMini);
-                localStorage.setItem('gotrace_sidebar_mini', (!isMini).toString());
+                // Desktop behavior: toggle visible vs hidden sidebar
+                const isHidden = sidebar.classList.contains('md:hidden');
+                applyMiniSidebar(!isHidden);
+                localStorage.setItem('gotrace_sidebar_mini', (!isHidden).toString());
+                setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
             }
         }
 
