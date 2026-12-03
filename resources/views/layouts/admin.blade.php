@@ -185,7 +185,7 @@
     </aside>
 
     <!-- Main Content Area -->
-    <main class="flex-1 flex flex-col h-screen overflow-y-auto min-w-0 relative z-10">
+    <main class="flex-1 flex flex-col h-screen overflow-y-auto overflow-x-hidden min-w-0 relative z-10">
         <!-- Topbar (Frosted Glass) -->
         <header class="bg-white/65 backdrop-blur-xl shadow-sm border-b border-white/80 px-4 sm:px-8 py-3.5 flex justify-between items-center sticky top-0 z-30">
             <div class="flex items-center gap-3 min-w-0">

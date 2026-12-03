@@ -1,73 +1,13 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Update Status Resi {{ $shipment->shipment_number }} - Operator GoTrace</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        mono: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
-    <style>
-        body, .font-mono { font-family: 'Cormorant Garamond', Georgia, serif; }
-        main .bg-white:not(input):not(select):not(textarea):not(button) {
-            background-color: rgba(255, 255, 255, 0.74);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-color: rgba(255, 255, 255, 0.92);
-            box-shadow: 0 10px 30px rgba(13, 148, 136, 0.08);
-        }
-    </style>
-</head>
-<body class="bg-gradient-to-br from-[#dffaf5] via-[#ecfeff] to-[#e0f2fe] text-slate-800 flex flex-col min-h-screen relative selection:bg-teal-700 selection:text-white">
+@extends('layouts.operator')
 
-    <!-- Ambient Ocean Teal Glass Orbs -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div class="absolute -top-32 -left-24 w-96 h-96 bg-teal-300/45 rounded-full filter blur-3xl"></div>
-        <div class="absolute bottom-0 right-10 w-[28rem] h-[28rem] bg-cyan-300/40 rounded-full filter blur-3xl"></div>
-    </div>
+@section('title', 'Update Status Resi ' . $shipment->shipment_number . ' - Operator GoTrace')
+@section('header_title', 'Pembaruan Status #' . $shipment->shipment_number)
 
-    <!-- Navbar Operator (Frosted Ocean Teal Glass) -->
-    <nav class="bg-[#0f4c4c]/80 backdrop-blur-xl text-white p-4 shadow-lg flex justify-between items-center sticky top-0 z-30 border-b border-teal-200/25">
-        <div class="flex items-center gap-3">
-            <a href="{{ route('operator.dashboard') }}" class="flex items-center group" aria-label="GoTrace">
-                <img src="{{ asset('images/gotrace-logo.png') }}" alt="GoTrace" class="h-9 w-auto object-contain brightness-0 invert group-hover:scale-105 transition">
-            </a>
-            <span class="text-xs font-bold bg-white/15 text-teal-100 border border-white/20 px-2.5 py-1 rounded-lg uppercase tracking-wider font-mono backdrop-blur">Logistics Operator</span>
-        </div>
-        <div class="flex items-center gap-4">
-            <span class="text-xs font-semibold text-teal-100 hidden sm:inline">Petugas: {{ auth()->user()->name }}</span>
-            <a href="{{ route('operator.shipments.show', $shipment->shipment_number) }}" class="text-xs font-bold text-teal-100 hover:text-white transition flex items-center gap-1">
-                &larr; Detail Resi
-            </a>
-            <form action="{{ route('logout') }}" method="POST" class="inline m-0">
-                @csrf
-                <button type="submit" class="bg-white/15 hover:bg-rose-600/85 border border-white/20 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-sm">
-                    Logout
-                </button>
-            </form>
-        </div>
-    </nav>
-
-    <!-- Main Content Container -->
-    <main class="flex-grow p-4 sm:p-6 md:p-8 max-w-4xl mx-auto w-full relative z-10">
-        
+@section('content')
+    <div class="max-w-4xl mx-auto">
         <!-- Breadcrumb & Header -->
         <div class="mb-6">
-            <div class="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-2">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-400 mb-2">
                 <a href="{{ route('operator.dashboard') }}" class="hover:text-teal-700 transition">Dashboard Operasional</a>
                 <span>/</span>
                 <a href="{{ route('operator.shipments.show', $shipment->shipment_number) }}" class="hover:text-teal-700 transition font-mono">{{ $shipment->shipment_number }}</a>
@@ -79,8 +19,8 @@
                     <h1 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">Pembaruan Status Pengiriman</h1>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1">Rekam checkpoint perjalanan logistik dan transisi status pengiriman secara deterministik.</p>
                 </div>
-                <a href="{{ route('operator.shipments.show', $shipment->shipment_number) }}" class="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl shadow-xs transition flex items-center gap-1.5 self-start sm:self-auto">
-                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                <a href="{{ route('operator.shipments.show', $shipment->shipment_number) }}" class="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl shadow-xs transition inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap">
+                    <span aria-hidden="true">&larr;</span>
                     <span>Kembali ke Detail</span>
                 </a>
             </div>
@@ -247,13 +187,5 @@
                 </div>
             </form>
         </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-100 py-6 text-center text-xs text-slate-400">
-        <p>GoTrace Logistics Visibility Platform &bull; Operator Dispatch Terminal</p>
-    </footer>
-
-</body>
-</html>
+    </div>
+@endsection

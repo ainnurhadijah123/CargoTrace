@@ -42,28 +42,28 @@
         .hud-scroll::-webkit-scrollbar-thumb:hover { background: #64748b; }
     </style>
 </head>
-<body class="bg-[#eaf1f6] font-sans text-slate-800 min-h-screen flex flex-col selection:bg-slate-800 selection:text-white">
+<body class="bg-[#eaf1f6] font-sans text-slate-800 min-h-screen flex flex-col overflow-x-hidden selection:bg-slate-800 selection:text-white">
 
     <!-- Navbar: Frosted Ice Glassmorphism -->
     <nav class="bg-[#eaf1f6]/75 backdrop-blur-md border-b border-white/60 sticky top-0 z-50 transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
-            <div class="flex items-center gap-3">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex justify-between items-center gap-2">
+            <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
                 <a href="{{ route('track.index') }}" class="flex items-center group" aria-label="GoTrace">
-                    <img src="{{ asset('images/gotrace-logo.png') }}" alt="GoTrace" class="h-9 sm:h-10 w-auto object-contain group-hover:scale-105 transition">
+                    <img src="{{ asset('images/gotrace-logo.png') }}" alt="GoTrace" class="h-8 sm:h-10 w-auto object-contain group-hover:scale-105 transition">
                 </a>
                 <span class="hidden md:inline-flex items-center px-3 py-1 text-[11px] font-bold rounded-full bg-[#c8dde8] text-[#1e3c4f] border border-white/70 shadow-sm">
                     LIVE 3D Telemetry
                 </span>
             </div>
             
-            <div class="flex items-center gap-3 sm:gap-5">
-                <a href="{{ route('intelligence.index') }}" class="inline-flex items-center text-xs font-bold text-[#1e3c4f] hover:text-[#0b1723] bg-white/70 hover:bg-white px-3 py-1.5 rounded-full border border-white/90 shadow-sm transition">
+            <div class="flex items-center gap-2 sm:gap-4 flex-shrink-0">
+                <a href="{{ route('intelligence.index') }}" class="inline-flex items-center text-[11px] sm:text-xs font-bold text-[#1e3c4f] hover:text-[#0b1723] bg-white/70 hover:bg-white px-2.5 sm:px-3 py-1.5 rounded-full border border-white/90 shadow-sm transition whitespace-nowrap">
                     <span>Global Intelligence</span>
                 </a>
-                <a href="#active-routes" class="hidden sm:inline-block text-xs font-bold text-slate-700 hover:text-[#0b1723] transition">
+                <a href="#active-routes" class="hidden sm:inline-block text-xs font-bold text-slate-700 hover:text-[#0b1723] transition whitespace-nowrap">
                     Trade Corridors
                 </a>
-                <a href="#platform-specs" class="hidden sm:inline-block text-xs font-bold text-slate-700 hover:text-[#0b1723] transition">
+                <a href="#platform-specs" class="hidden sm:inline-block text-xs font-bold text-slate-700 hover:text-[#0b1723] transition whitespace-nowrap">
                     Specs & Architecture
                 </a>
 
@@ -77,21 +77,21 @@
                         };
                     @endphp
                     @if($userRole === 'ADMIN')
-                        <a href="{{ route('api.docs') }}" class="hidden sm:inline-flex items-center text-xs font-bold text-[#1e3c4f] hover:text-[#0b1723] bg-white/70 hover:bg-white px-3 py-1.5 rounded-full border border-white/90 shadow-sm transition">
+                        <a href="{{ route('api.docs') }}" class="hidden sm:inline-flex items-center text-xs font-bold text-[#1e3c4f] hover:text-[#0b1723] bg-white/70 hover:bg-white px-3 py-1.5 rounded-full border border-white/90 shadow-sm transition whitespace-nowrap">
                             <span>REST API Docs</span>
                         </a>
                     @endif
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2 sm:gap-3">
                         <span class="hidden lg:inline-block text-xs font-mono font-bold text-slate-500 uppercase">
                             | {{ $userRole }}
                         </span>
-                        <a href="{{ $dashRoute }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-5 py-2.5 rounded-full transition flex items-center gap-1.5">
+                        <a href="{{ $dashRoute }}" class="text-[11px] sm:text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-3.5 sm:px-5 py-2 rounded-full transition flex items-center gap-1.5 whitespace-nowrap">
                             <span>Dashboard</span>
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                         </a>
                     </div>
                 @else
-                    <a href="{{ route('login') }}" class="text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-6 py-2.5 rounded-full transition">
+                    <a href="{{ route('login') }}" class="text-[11px] sm:text-xs font-bold text-white bg-[#0c1a24] hover:bg-slate-800 shadow-md px-4 sm:px-6 py-2 rounded-full transition whitespace-nowrap">
                         Sign In
                     </a>
                 @endauth

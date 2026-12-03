@@ -1,87 +1,29 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buat Pengiriman Baru - Operator Logistik GoTrace</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        mono: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
+@extends('layouts.operator')
+
+@section('title', 'Buat Pengiriman Baru - Operator Logistik GoTrace')
+@section('header_title', 'Buat Pengiriman Baru')
+
+@push('styles')
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
     <style>
-        body, .font-mono { font-family: 'Cormorant Garamond', Georgia, serif; }
         #route-map { height: 340px; z-index: 10; border-radius: 0.75rem; }
-        main .bg-white:not(input):not(select):not(textarea):not(button) {
-            background-color: rgba(255, 255, 255, 0.74);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-color: rgba(255, 255, 255, 0.92);
-            box-shadow: 0 10px 30px rgba(13, 148, 136, 0.08);
-        }
     </style>
-</head>
-<body class="bg-gradient-to-br from-[#dffaf5] via-[#ecfeff] to-[#e0f2fe] text-slate-800 flex flex-col min-h-screen relative selection:bg-teal-700 selection:text-white">
+@endpush
 
-    <!-- Ambient Ocean Teal Glass Orbs -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div class="absolute -top-32 -left-24 w-96 h-96 bg-teal-300/45 rounded-full filter blur-3xl"></div>
-        <div class="absolute bottom-0 right-10 w-[28rem] h-[28rem] bg-cyan-300/40 rounded-full filter blur-3xl"></div>
-    </div>
-
-    <!-- Navbar Khusus Operator (Frosted Ocean Teal Glass) -->
-    <nav class="bg-[#0f4c4c]/80 backdrop-blur-xl text-white p-4 shadow-lg flex justify-between items-center sticky top-0 z-30 border-b border-teal-200/25">
-        <div class="flex items-center gap-3">
-            <a href="{{ route('operator.dashboard') }}" class="flex items-center group" aria-label="GoTrace">
-                <img src="{{ asset('images/gotrace-logo.png') }}" alt="GoTrace" class="h-9 w-auto object-contain brightness-0 invert group-hover:scale-105 transition">
-            </a>
-            <span class="text-xs font-bold bg-white/15 text-teal-100 border border-white/20 px-2.5 py-1 rounded-lg uppercase tracking-wider backdrop-blur">Logistics Operator</span>
-        </div>
-        <div class="flex items-center gap-4">
-            <a href="{{ route('operator.dashboard') }}" class="text-xs font-bold text-teal-100 hover:text-white transition flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg border border-white/20">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-                <span>Kembali ke Dashboard</span>
-            </a>
-            <a href="{{ route('track.index') }}" target="_blank" class="text-xs font-bold text-teal-100 hover:text-white underline hidden sm:inline">
-                Portal Pelacakan Publik &nearr;
-            </a>
-            <form action="{{ route('logout') }}" method="POST" class="inline m-0">
-                @csrf
-                <button type="submit" class="bg-white/15 hover:bg-rose-600/85 border border-white/20 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-sm">
-                    Logout
-                </button>
-            </form>
-        </div>
-    </nav>
-
-    <!-- Main Content Form -->
-    <main class="flex-grow p-6 md:p-8 max-w-5xl mx-auto w-full relative z-10">
-        
+@section('content')
+    <div class="max-w-5xl mx-auto">
         <!-- Header Halaman -->
         <div class="mb-6 flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-slate-200 pb-5">
             <div>
-                <div class="flex items-center gap-2 mb-1">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-teal-100 text-teal-800 border border-teal-200">DISPATCH CONSOLE</span>
-                    <span class="text-xs text-slate-400">• Form Manifest Logistik</span>
+                    <span class="text-xs text-slate-400">&bull; Form Manifest Logistik</span>
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Buat Pengiriman Baru</h1>
                 <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Input data manifest kargo, tentukan rute pelayaran/penerbangan pada peta interaktif, dan jadwalkan armada.</p>
             </div>
-            <a href="{{ route('operator.dashboard') }}" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl transition self-start sm:self-auto">
-                <span>Batal</span>
+            <a href="{{ route('operator.dashboard') }}" class="px-4 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition shadow-sm self-start sm:self-auto whitespace-nowrap">
+                &larr; Kembali ke Dashboard
             </a>
         </div>
 
@@ -252,19 +194,20 @@
                 </div>
 
                 <!-- Footer Action Buttons -->
-                <div class="flex items-center justify-between p-6 bg-slate-50 border-t border-slate-200">
-                    <a href="{{ route('operator.dashboard') }}" class="px-5 py-2.5 bg-white hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold border border-slate-300 transition shadow-sm">
+                <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 p-5 sm:p-6 bg-slate-50 border-t border-slate-200">
+                    <a href="{{ route('operator.dashboard') }}" class="px-5 py-2.5 bg-white hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold border border-slate-300 transition shadow-sm text-center">
                         Batal & Kembali
                     </a>
-                    <button type="submit" class="px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold transition shadow-md shadow-teal-600/20">
+                    <button type="submit" class="px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold transition shadow-md shadow-teal-600/20 text-center">
                         <span>Buat Resi Pengiriman Baru</span>
                     </button>
                 </div>
             </form>
         </div>
+    </div>
+@endsection
 
-    </main>
-
+@push('scripts')
     <!-- JS Leaflet & Logika Peta Rute Maritim -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="{{ asset('js/maritime-routing.js') }}"></script>
@@ -377,5 +320,4 @@
             drawRouteLine();
         });
     </script>
-</body>
-</html>
+@endpush
