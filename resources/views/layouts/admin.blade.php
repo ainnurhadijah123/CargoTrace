@@ -116,8 +116,8 @@
             </a>
             
             <!-- Mobile Close Button -->
-            <button type="button" onclick="closeMobileSidebar()" class="md:hidden px-2.5 py-1 rounded-lg text-xs font-bold text-white/80 hover:text-white bg-white/10 hover:bg-white/20 focus:outline-none" title="Tutup Menu">
-                Tutup
+            <button type="button" onclick="closeMobileSidebar()" class="md:hidden p-1.5 rounded-lg text-white/75 hover:text-white hover:bg-white/10 focus:outline-none" title="Tutup Menu">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
         </div>
 
@@ -197,8 +197,10 @@
         <header class="bg-white/65 backdrop-blur-xl shadow-sm border-b border-white/80 px-4 sm:px-8 py-3.5 flex justify-between items-center sticky top-0 z-30">
             <div class="flex items-center gap-3 min-w-0">
                 <!-- Sidebar Toggle Button (Desktop: Show/Hide, Mobile: Drawer) -->
-                <button id="sidebarToggleBtn" type="button" onclick="toggleSidebar()" class="px-2.5 py-1.5 -ml-1 rounded-xl text-xs font-bold text-slate-700 hover:text-slate-900 bg-white/70 hover:bg-white border border-white/90 active:scale-95 focus:outline-none transition shadow-xs" title="Sembunyikan / Buka Sidebar">
-                    Menu
+                <button id="sidebarToggleBtn" type="button" onclick="toggleSidebar()" class="p-2 -ml-1 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white/70 active:scale-95 focus:outline-none transition" title="Sembunyikan / Buka Sidebar">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
                 </button>
                 <h2 class="text-base sm:text-lg font-bold text-slate-800 truncate">@yield('header_title', 'GoTrace')</h2>
             </div>
