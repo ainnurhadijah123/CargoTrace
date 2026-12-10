@@ -196,7 +196,7 @@ php artisan serve
 ```
 
 Access the application in your browser at `http://127.0.0.1:8000`.
-
+hasil dapat di akses di gotrace-production-8f8c26f5.up.railway.app
 ---
 
 ## 🧪 Automated Testing
